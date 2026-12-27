@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Constrói o site estático da Mahungu a partir de index.html (modelo + notícias).
+
+    python3 site-novo/build.py [pasta-de-saida]
+
+Sai: página inicial, uma página por notícia em /n/<chave>/, sobre, contacto,
+privacidade, termos, 404, sitemap.xml, robots.txt, CNAME e .nojekyll.
+Só entram fotos que estão em img/ (com direitos confirmados, ver FOTOS).
+"""
+import json, re, shutil, subprocess, sys, html, urllib.parse
+from pathlib import Path
+
+AQUI = Path(__file__).parent
+SAI = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'dist'
+DOM = 'mahungu.xyz'
+URL = 'https://' + DOM
+ANO, MES, MESN = 2026, 'Dezembro', 12
+
+C = 'https://commons.wikimedia.org/wiki/File:'
+# chave: (crédito, página de origem)
+FOTOS = {
+    'bazaruto': ('Tom Corser, CC BY-SA 3.0', ''),
+    'vila': ('Wikimedia Commons', ''),
+    'nigeria': ('Koutchika Lihouenou Gaspard, CC BY-SA 4.0 (arquivo)', ''),
+    'mototaxi': ('Bram Berkelmans, CC BY-SA 4.0', ''),
+    'professores': ('Imagem ilustrativa, CC0', ''),
+    'movitel': ('Imagem ilustrativa, CC0', ''),
+    'libano': ('Vyacheslav Argenberg, CC BY 4.0 (arquivo)', C + 'Beirut_skyline,_Beirut,_Lebanon.jpg'),
+    'cabo': ('Graeme Churchard, CC BY 2.0 (arquivo)', C + '2009-November-30-Langa_Township.jpg'),
+    'bolivia': ('mark goble, CC BY 2.0 (arquivo)', C + 'Sorata,_Bolivia.jpg'),
+    'eastwood': ('Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0', C + 'Hollywood_Sign_(Zuschnitt).jpg'),
+    'xbox': ('Der. Bellemer, CC BY-SA 4.0', C + 'Xbox_Series_X_2.jpg'),
+    'chips': ('Radiotrefoil, CC BY-SA 4.0 (imagem ilustrativa)', C + 'Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg'),
+}
+VIDEOS = {'niassa': ('ncbTqTUxIdo', 'STV Notícias'), 'barragem': ('qrksmor3VK0', 'Televisão de Moçambique')}
+TE = {'': 'tudo', 'actualidade': 'a actualidade', 'cultura': 'a cultura', 'desporto': 'o desporto',
+      'tecnologia': 'a tecnologia', 'economia': 'a economia', 'ambiente': 'o ambiente'}
+LU = {'mocambique': 'de Moçambique', 'africa': 'de África', 'mundo': 'do mundo'}
+
+T = (AQUI / 'index.html').read_text()
+FOTOS = {k: v for k, v in FOTOS.items() if (AQUI / 'img' / f'{k}.jpg').exists()}
+
+
+def troca(s, a, b, n=1):
+    assert s.count(a) == n, (a[:60], s.count(a))
+    return s.replace(a, b)
+
+
+# ---------- dados ----------
+i, j = T.index('const A=['), T.index("document.addEventListener('error'")
+pre = re.search(r"mi='[^']*',rm='[^']*',de='[^']*'", T).group(0)
+A = json.loads(subprocess.run(['node', '-e', f"const {pre};{T[i:j]};console.log(JSON.stringify(A))"],
+                              capture_output=True, text=True, check=True).stdout)
+OR = re.search(r"const OR='([^']*)'", T).group(1).split()
+PO = dict(re.findall(r"(\w+):'(\d+% \d+%)'", re.search(r"PO=\{[^}]*\}", T).group(0)))
+B = {a['k']: a for a in A}
+for a in A:
+    a['foto'] = a['k'] in FOTOS
+    if a['foto']:
+        a['g'] = FOTOS[a['k']][0]
+LST = [B[k] for k in OR]
+assert len(LST) == len(A)
+
+# ---------- peças comuns ----------
+ESTILOS = ''.join(re.findall(r'<style>.*?</style>', T, re.S))
+LOGO = re.search(r'<svg viewBox="0 0 1000 436">.*?</svg>', T, re.S).group(0)
+FONTES = re.search(r'<link rel="preconnect".*?display=swap">', T, re.S).group(0)
+EXTRA = '''<style>
+#ft{align-items:flex-start}#ft nav{display:flex;flex-wrap:wrap;gap:8px 24px}#ft p{flex-basis:100%;max-width:none;color:#a9a3d6}
+.pg{padding-block:64px 96px}.pg .tx2{grid-column:3/span 8}.pg h1{grid-column:3/span 8}.pg .tx2 a,.vd a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lj);text-underline-offset:3px}.pg li{font-size:19px;line-height:1.62;margin:0 0 .5em 1.2em;list-style:disc;max-width:62ch}
+#mf a.p{color:#ff7d58}#mf a.p:hover{color:#fff}.vd{grid-column:1/-1}.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+@media(max-width:760px){.pg{padding-block:88px 56px}.pg .tx2,.pg h1{grid-column:1/-1}}
+</style>'''
+PE = f'''<footer class="w" id="ft"><svg viewBox="0 0 1000 436" aria-hidden="true">{LOGO.split('>', 1)[1]}
+<nav aria-label="Sobre a Mahungu"><a href="/sobre/">Sobre</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">@mahungu_mz</a></nav>
+<p>Mahungu, {ANO}. Textos nossos, feitos a partir das fontes indicadas em cada notícia.</p></footer>'''
+ERRO = "<script>document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const f=i.closest('figure');if(f)f.remove();else i.remove()},true)</script>"
+esc = html.escape
+
+
+def cabeca(titulo, desc, caminho, img='', tipo='website', extra=''):
+    og = f'{URL}/img/{img}.jpg' if img else f'{URL}/og.png'
+    return f'''<!DOCTYPE html>
+<html lang="pt-MZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(titulo)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{URL}{caminho}">
+<meta property="og:site_name" content="Mahungu"><meta property="og:type" content="{tipo}"><meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{URL}{caminho}"><meta property="og:image" content="{og}"><meta property="og:locale" content="pt_MZ"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#030036">
+{FONTES}
+{extra}'''
+
+
+def topo(frase):
+    return f'''<header class="w dn" id="h"><a id="lg" href="/" aria-label="Mahungu, página inicial">{LOGO}</a>
+<div id="mf">{frase}</div>
+<a id="lb" href="/#procurar" aria-label="Procurar"><svg width="20" height="20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><span>Procurar</span></a></header>'''
+
+
+def lista(L):
+    out = []
+    for a in L:
+        mi = f'<img class="mi" src="/img/{a["k"]}.jpg" alt="" loading="lazy">' if a['foto'] else ''
+        out.append(f'<li><a href="/n/{a["k"]}/"><p class="c">{a["e"]}</p><h3 class="t2">{a["t"]}</h3><p class="d">{a["d"]} Dez</p>{mi}</a></li>')
+    return ''.join(out)
+
+
+def escreve(caminho, texto):
+    f = SAI / caminho
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(texto)
+
+
+# ---------- saída ----------
+if SAI.exists():
+    for x in SAI.iterdir():
+        if x.name != '.git':
+            shutil.rmtree(x) if x.is_dir() else x.unlink()
+SAI.mkdir(parents=True, exist_ok=True)
+(SAI / 'img').mkdir(exist_ok=True)
+for k in FOTOS:
+    shutil.copy(AQUI / 'img' / f'{k}.jpg', SAI / 'img' / f'{k}.jpg')
+
+# ---------- página inicial ----------
+H = T
+H = re.sub(r'<!DOCTYPE html>.*?display=swap">\n',
+           lambda m: cabeca('Mahungu: notícias de Moçambique, de África e do mundo',
+                            'Conta-me tudo, de todo o lado. Notícias de Moçambique, de África e do mundo, escritas pela Mahungu a partir de várias fontes, com as fontes à vista.', '/'),
+           H, count=1, flags=re.S)
+H = troca(H, 'src="${a.k}.jpg"', 'src="/img/${a.k}.jpg"', 3)
+H = troca(H, 'href="#${a.k}"', 'href="/n/${a.k}/"', 2)
+H = troca(H, 'href="#${f.k}"', 'href="/n/${f.k}/"')
+H = troca(H, "const s=l.dataset.f+'.jpg'", "const s='/img/'+l.dataset.f+'.jpg'")
+H = troca(H, "const B=Object.fromEntries", f"const FT=new Set({json.dumps(sorted(FOTOS))}),GC={json.dumps({k: v[0] for k, v in FOTOS.items()}, ensure_ascii=False)};A.forEach(a=>{{if(FT.has(a.k))a.g=GC[a.k];else a.i=0}});\nconst B=Object.fromEntries")
+H = troca(H, "const F={c:'',l:'',q:'',n:0}", "A.forEach(a=>a.i===0&&SO.add(a.k));\nconst F={c:'',l:'',q:'',n:0}")
+# endereços antigos (#chave) seguem para a página da notícia
+H = troca(H, "$('home').hidden=!!a;$('ar').hidden=!a;if(a){artigo(a);scrollTo(0,0)}",
+          "if(a){location.replace('/n/'+h+'/');return}$('home').hidden=false;$('ar').hidden=true;if(0){}")
+H = troca(H, "vai();\n}</script>", "vai();if(location.hash==='#procurar'){history.replaceState(null,'',location.pathname);$('lb').click()}\n}</script>")
+H = re.sub(r'<footer class="w" id="ft">.*?</footer>', lambda m: EXTRA + PE, H, count=1, flags=re.S)
+escreve('index.html', H)
+
+# ---------- notícias ----------
+for a in A:
+    k = a['k']
+    outros = sorted([b for b in LST if b is not a], key=lambda b: (-((b['c'] == a['c']) + (b['o'] == a['o'])), -b['d']))[:4]
+    resumo = f"{a['t']}\n\n{a['r']}\n\n{URL}/n/{k}/"
+    pq = k in ('ferroviario', 'volei', 'lam', 'eastwood')
+    fig = ''
+    if a['foto']:
+        fig = f'<figure{" class=pq" if pq else ""}><img src="/img/{k}.jpg" alt="" style="object-position:{PO.get(k, "50% 45%")}"><figcaption class="d">Foto: {esc(a["g"])}</figcaption></figure>'
+    elif k in VIDEOS:
+        v, quem = VIDEOS[k]
+        fig = f'<figure class="vd"><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="Vídeo: {esc(quem)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption class="d">Vídeo: {esc(quem)}, no YouTube</figcaption></figure>'
+    fontes = ', '.join(f'<a href="{esc(s[1])}" target="_blank" rel="noopener">{s[0]}</a>' if len(s) > 1 and s[1] else s[0] for s in a['s'])
+    ctx = f'<h2 class="t1">{a["h"]}</h2><p>{a["u"]}</p>' if a.get('h') else ''
+    data = f'{ANO}-{MESN:02d}-{a["d"]:02d}'
+    ld = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': a['t'], 'description': a['r'],
+          'datePublished': data, 'inLanguage': 'pt-MZ', 'mainEntityOfPage': f'{URL}/n/{k}/',
+          'author': {'@type': 'Organization', 'name': 'Mahungu', 'url': URL},
+          'publisher': {'@type': 'Organization', 'name': 'Mahungu', 'url': URL}}
+    if a['foto']:
+        ld['image'] = f'{URL}/img/{k}.jpg'
+    frase = f'<span class="ini">Conta-me </span><a class="p" href="/#ver-{a["c"]}">{TE[a["c"]]}</a> <a class="p" href="/#ver-tudo-em-{a["o"]}">{LU[a["o"]]}</a>'
+    escreve(f'n/{k}/index.html', cabeca(a['t'] + ' | Mahungu', a['r'], f'/n/{k}/', k if a['foto'] else '', 'article',
+            f'<meta property="article:published_time" content="{data}"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>') + ESTILOS + EXTRA + f'''</head><body>
+{topo(frase)}
+<main class="w" id="ar"><article class="gr"><div class="at"><p class="c">{a["e"]}</p><h1 class="t0">{a["t"]}</h1><p class="ld">{a["r"]}</p></div>{fig}<div class="me"><p class="d">Mahungu, <time datetime="{data}">{a["d"]} de {MES} de {ANO}</time></p><div class="sh"><a class="bt" href="https://wa.me/?text={urllib.parse.quote(resumo)}" target="_blank" rel="noopener">Contar no WhatsApp</a><button class="bt o" id="cp" data-t="{esc(resumo)}">Copiar resumo</button></div></div>
+<div class="tx2">{''.join(f'<p>{p}</p>' for p in a['x'])}{ctx}<p class="fo">Fontes: {fontes}</p></div><div class="li"><h2 class="t1">Conta-me mais</h2><ol>{lista(outros)}</ol></div></article></main>
+{PE}
+{ERRO}<script>document.getElementById('cp').onclick=async e=>{{try{{await navigator.clipboard.writeText(e.target.dataset.t);e.target.textContent='Copiado'}}catch(x){{e.target.textContent='Não deu para copiar'}}}}</script></body></html>''')
+
+# ---------- páginas fixas ----------
+for f in sorted((AQUI / 'paginas').glob('*.html')):
+    corpo = f.read_text()
+    tit, desc = re.search(r'<!--\s*(.*?)\s*\|\s*(.*?)\s*-->', corpo).groups()
+    corpo = corpo.split('-->', 1)[1].strip()
+    if f.stem == 'sobre':
+        cred = ''.join(f'<li>{B[k]["t"]}: {(f"<a href={chr(34)}{esc(u)}{chr(34)} target=_blank rel=noopener>{esc(g)}</a>" if u else esc(g))}</li>' for k, (g, u) in FOTOS.items())
+        corpo = corpo.replace('<!--CREDITOS-->', f'<ul>{cred}</ul>')
+    frase = '<span class="ini">Conta-me </span><a class="p" href="/">tudo</a> <a class="p" href="/">de todo o lado</a>'
+    pagina = cabeca(tit + ' | Mahungu', desc, f'/{f.stem}/' if f.stem != '404' else '/404.html') + ESTILOS + EXTRA + f'''</head><body>
+{topo(frase)}
+<main class="w pg" id="ar"><div class="gr"><h1 class="t0">{tit}</h1><div class="tx2">{corpo}</div></div></main>
+{PE}</body></html>'''
+    escreve('404.html' if f.stem == '404' else f'{f.stem}/index.html', pagina)
+
+# ---------- ficheiros de serviço ----------
+fixas = [f.stem for f in (AQUI / 'paginas').glob('*.html') if f.stem != '404']
+urls = [('/', f'{ANO}-{MESN:02d}-{max(a["d"] for a in A):02d}')] + [(f'/n/{a["k"]}/', f'{ANO}-{MESN:02d}-{a["d"]:02d}') for a in LST] + [(f'/{p}/', '') for p in sorted(fixas)]
+escreve('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        ''.join(f'<url><loc>{URL}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n' for u, d in urls) + '</urlset>\n')
+escreve('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
+escreve('CNAME', DOM + '\n')
+escreve('.nojekyll', '')
+BAND = re.findall(r'<path[^>]*>', LOGO)[0]
+escreve('favicon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -282 1060 1000"><rect x="-30" y="-282" width="1060" height="1000" fill="#030036"/>{BAND}</svg>')
+if (AQUI / 'og.png').exists():
+    shutil.copy(AQUI / 'og.png', SAI / 'og.png')
+print(f'{len(A)} notícias, {len(FOTOS)} com foto, {len(fixas)} páginas fixas -> {SAI}')
