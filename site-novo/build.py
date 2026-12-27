@@ -31,6 +31,14 @@ FOTOS = {
     'eastwood': ('Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0', C + 'Hollywood_Sign_(Zuschnitt).jpg'),
     'xbox': ('Der. Bellemer, CC BY-SA 4.0', C + 'Xbox_Series_X_2.jpg'),
     'sacur': ('Stacey, Brian, CC BY-SA 4.0 (arquivo)', C + 'Carnival_Parade_in_Rio_-_Sambadrome_Monday_Night_13.jpg'),
+    'hcm': ('Jcornelius, CC BY-SA 4.0', C + 'Central_Hospital_Maputo,_July_2018_(1).jpg'),
+    'avenida': ('Claus Wonnemann, CC BY-SA 4.0', C + 'Avenida_25_de_Setembro_in_Maputo_with_Teatro_Avenida_building.jpg'),
+    'fronteira': ('Raul Soler, CC BY-SA 2.0 (arquivo)', C + 'Ressano_Garcia_(8663793684).jpg'),
+    'kinshasa': ('EdwinAlden.1995, CC BY-SA 4.0 (arquivo)', C + 'Kinshasa_city_from_above,_2020_leveled.jpg'),
+    'onu': ('Jakub Hałun, CC BY 4.0', C + 'Shore_of_the_East_River_with_Headquarters_of_the_United_Nations,_New_York_City,_20231005_1131_2226.jpg'),
+    'bebidas': ('PattayaPatrol, CC BY-SA 4.0 (imagem ilustrativa)', C + 'DFC_0603_Bottles_of_liquor_lined_up_on_a_backlit_bar_shelf_glowing_in_cool_blue_light.jpg'),
+    'cinema': ('Jcornelius, CC BY-SA 3.0 (arquivo)', C + 'Cinema_Scala_Maputo.jpg'),
+    'mandlakazi': ('Erik Cleves Kristensen, CC BY 2.0 (arquivo)', C + 'EN1_close_to_Xai-Xai_(2488716927).jpg'),
     'chips': ('Radiotrefoil, CC BY-SA 4.0 (imagem ilustrativa)', C + 'Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg'),
 }
 VIDEOS = {'niassa': ('ncbTqTUxIdo', 'STV Notícias'), 'barragem': ('qrksmor3VK0', 'Televisão de Moçambique')}
@@ -54,6 +62,7 @@ A = json.loads(subprocess.run(['node', '-e', f"const {pre};{T[i:j]};console.log(
                               capture_output=True, text=True, check=True).stdout)
 OR = re.search(r"const OR='([^']*)'", T).group(1).split()
 PO = dict(re.findall(r"(\w+):'(\d+% \d+%)'", re.search(r"PO=\{[^}]*\}", T).group(0)))
+PO.pop('onu', None)
 B = {a['k']: a for a in A}
 for a in A:
     a['foto'] = a['k'] in FOTOS
@@ -137,7 +146,7 @@ H = troca(H, 'href="#${a.k}"', 'href="/n/${a.k}/"', 2)
 H = troca(H, 'href="#${f.k}"', 'href="/n/${f.k}/"')
 H = troca(H, "const s=l.dataset.f+'.jpg'", "const s='/img/'+l.dataset.f+'.jpg'")
 H = troca(H, "const B=Object.fromEntries", f"const FT=new Set({json.dumps(sorted(FOTOS))}),GC={json.dumps({k: v[0] for k, v in FOTOS.items()}, ensure_ascii=False)};A.forEach(a=>{{if(FT.has(a.k))a.g=GC[a.k];else a.i=0}});\nconst B=Object.fromEntries")
-H = troca(H, "const F={c:'',l:'',q:'',n:0}", "A.forEach(a=>a.i===0&&SO.add(a.k));\nconst F={c:'',l:'',q:'',n:0}")
+H = troca(H, "const F={c:'',l:'',q:'',n:0}", "A.forEach(a=>a.i===0?SO.add(a.k):SO.delete(a.k));\nconst F={c:'',l:'',q:'',n:0}")
 # endereços antigos (#chave) seguem para a página da notícia
 H = troca(H, "$('home').hidden=!!a;$('ar').hidden=!a;if(a){artigo(a);scrollTo(0,0)}",
           "if(a){location.replace('/n/'+h+'/');return}$('home').hidden=false;$('ar').hidden=true;if(0){}")
