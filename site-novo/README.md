@@ -15,7 +15,6 @@ O resultado vai para o ramo `site-publicado`, que é o que o GitHub Pages serve.
 
 ## Por fazer
 
-- Email ou número público na página de contacto.
 - Confirmar no GABINFO se o site precisa de registo (Lei 19/2026).
 - Ligar o site ao Studio para as notícias entrarem sem editar o `index.html` à mão.
 - Emblemas dos clubes só com licença (`EM` no `index.html`).
