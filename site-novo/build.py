@@ -30,6 +30,7 @@ FOTOS = {
     'bolivia': ('mark goble, CC BY 2.0 (arquivo)', C + 'Sorata,_Bolivia.jpg'),
     'eastwood': ('Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0', C + 'Hollywood_Sign_(Zuschnitt).jpg'),
     'xbox': ('Der. Bellemer, CC BY-SA 4.0', C + 'Xbox_Series_X_2.jpg'),
+    'sacur': ('Stacey, Brian, CC BY-SA 4.0 (arquivo)', C + 'Carnival_Parade_in_Rio_-_Sambadrome_Monday_Night_13.jpg'),
     'chips': ('Radiotrefoil, CC BY-SA 4.0 (imagem ilustrativa)', C + 'Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg'),
 }
 VIDEOS = {'niassa': ('ncbTqTUxIdo', 'STV Notícias'), 'barragem': ('qrksmor3VK0', 'Televisão de Moçambique')}
@@ -66,14 +67,18 @@ ESTILOS = ''.join(re.findall(r'<style>.*?</style>', T, re.S))
 LOGO = re.search(r'<svg viewBox="0 0 1000 436">.*?</svg>', T, re.S).group(0)
 FONTES = re.search(r'<link rel="preconnect".*?display=swap">', T, re.S).group(0)
 EXTRA = '''<style>
-#ft{align-items:flex-start}#ft nav{display:flex;flex-wrap:wrap;gap:8px 24px}#ft p{flex-basis:100%;max-width:none;color:#a9a3d6}
+#ft{display:block;padding-block:80px 32px;font-size:16px}#ft .gr{align-items:start}.fx{grid-column:span 6;color:#fff;font-family:var(--tt);font-weight:600;letter-spacing:-.02em}#ft nav{grid-column:span 2;display:grid;gap:12px;align-content:start}#ft h2{font:600 14px/1.4 Inter,sans-serif;letter-spacing:0;color:#a9a3d6;margin-bottom:4px}#ft a{color:#fff;font-weight:500;text-decoration:none}#ft a:hover{color:#ff7d58}#ft p{max-width:none}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:80px;padding-top:24px;border-top:1px solid #2c2760;color:#a9a3d6;font-size:14px}
 .pg{padding-block:64px 96px}.pg .tx2{grid-column:3/span 8}.pg h1{grid-column:3/span 8}.pg .tx2 a,.vd a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lj);text-underline-offset:3px}.pg li{font-size:19px;line-height:1.62;margin:0 0 .5em 1.2em;list-style:disc;max-width:62ch}
 #mf a.p{color:#ff7d58}#mf a.p:hover{color:#fff}.vd{grid-column:1/-1}.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
-@media(max-width:760px){.pg{padding-block:88px 56px}.pg .tx2,.pg h1{grid-column:1/-1}}
+@media(max-width:1000px){.fx{grid-column:1/-1}#ft nav{grid-column:span 4}}
+@media(max-width:760px){.pg{padding-block:88px 56px}.pg .tx2,.pg h1{grid-column:1/-1}#ft{padding-block:56px 24px}#ft nav{grid-column:span 6}.fb{margin-top:56px}}
 </style>'''
-PE = f'''<footer class="w" id="ft"><svg viewBox="0 0 1000 436" aria-hidden="true">{LOGO.split('>', 1)[1]}
-<nav aria-label="Sobre a Mahungu"><a href="/sobre/">Sobre</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">@mahungu_mz</a></nav>
-<p>Mahungu, {ANO}. Textos nossos, feitos a partir das fontes indicadas em cada notícia.</p></footer>'''
+PE = f'''<footer class="w" id="ft"><div class="gr"><p class="t0 fx">Conta-me tudo,<br>de todo o lado.</p>
+<nav aria-label="Temas"><h2>Temas</h2><a href="/#ver-actualidade">Actualidade</a><a href="/#ver-cultura">Cultura</a><a href="/#ver-desporto">Desporto</a><a href="/#ver-tecnologia">Tecnologia</a><a href="/#ver-economia">Economia</a><a href="/#ver-ambiente">Ambiente</a></nav>
+<nav aria-label="Lugares"><h2>Lugares</h2><a href="/#ver-tudo-em-mocambique">Moçambique</a><a href="/#ver-tudo-em-africa">África</a><a href="/#ver-tudo-em-mundo">Mundo</a></nav>
+<nav aria-label="Mahungu"><h2>Mahungu</h2><a href="/sobre/">Sobre</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">Instagram</a></nav></div>
+<div class="fb"><svg viewBox="0 0 1000 436" aria-hidden="true">{LOGO.split('>', 1)[1]}<p>© {ANO} Mahungu. Textos nossos, com as fontes à vista.</p></div></footer>'''
 ERRO = "<script>document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const f=i.closest('figure');if(f)f.remove();else i.remove()},true)</script>"
 esc = html.escape
 
