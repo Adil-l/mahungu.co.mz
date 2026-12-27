@@ -53,6 +53,14 @@ TE = {'': 'tudo', 'actualidade': 'a actualidade', 'cultura': 'a cultura', 'despo
 LU = {'mocambique': 'de Moçambique', 'africa': 'de África', 'mundo': 'do mundo'}
 
 T = (AQUI / 'index.html').read_text()
+# notícias publicadas pela página de redacção (noticias.json): entram no topo de A e de OR
+NOVAS = json.loads((AQUI / 'noticias.json').read_text() or '[]') if (AQUI / 'noticias.json').exists() else []
+if NOVAS:
+    NOVAS.sort(key=lambda n: (n.get('y', 2026), n.get('m', 12), n['d']), reverse=True)
+    limpa = lambda n: {k: v for k, v in n.items() if k not in ('f', 'av', 'criado')}
+    assert T.count('const A=[\n') == 1 and T.count("const OR='") == 1
+    T = T.replace('const A=[\n', 'const A=[\n' + ',\n'.join(json.dumps(limpa(n), ensure_ascii=False, separators=(',', ':')) for n in NOVAS) + ',\n')
+    T = T.replace("const OR='", "const OR='" + ' '.join(n['k'] for n in NOVAS) + ' ')
 FOTOS = {k: v for k, v in FOTOS.items() if (AQUI / 'img' / f'{k}.jpg').exists()}
 # fotos postas à mão em img/ (chave.jpg); crédito em img/creditos.txt, uma linha "chave: crédito"
 CRED = {}
@@ -61,6 +69,7 @@ if (AQUI / 'img' / 'creditos.txt').exists():
         if ':' in linha and not linha.lstrip().startswith('#'):
             c, v = linha.split(':', 1)
             CRED[c.strip()] = v.strip()
+CRED.update({n['k']: n['g'] for n in NOVAS if n.get('g')})
 for f in sorted((AQUI / 'img').glob('*.jpg')):
     if f.stem in CRED:
         FOTOS[f.stem] = (CRED[f.stem], '')
@@ -229,7 +238,9 @@ fixas = [f.stem for f in (AQUI / 'paginas').glob('*.html') if f.stem != '404']
 urls = [('/', max(a['iso'] for a in A))] + [(f'/n/{a["k"]}/', a['iso']) for a in LST] + [(f'/{p}/', '') for p in sorted(fixas)]
 escreve('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'<url><loc>{URL}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n' for u, d in urls) + '</urlset>\n')
-escreve('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
+escreve('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /redaccao/\n\nSitemap: {URL}/sitemap.xml\n')
+if (AQUI / 'redaccao.html').exists():
+    escreve('redaccao/index.html', (AQUI / 'redaccao.html').read_text())
 escreve('CNAME', DOM + '\n')
 escreve('ads.txt', f'google.com, {ADS[3:]}, DIRECT, f08c47fec0942fa0\n')
 escreve('.nojekyll', '')

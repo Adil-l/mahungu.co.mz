@@ -24,6 +24,14 @@ Depois de acrescentar a linha no topo de `A`, juntar a chave a `OR` (a ordem em 
 - Nada de fotos de outros jornais ou agências. Foto só com licença livre, guardada em `img/<k>.jpg` e com crédito em `FOTOS` (no `build.py`) ou em `img/creditos.txt`.
 - Não entram sem o sim do Adilson: acusações a uma pessoa pelo nome sem condenação, identificação de vítimas ou de menores, números que não batem entre fontes, e notícias com uma única fonte que seja rede social.
 
+## Rascunhos e redacção
+
+As notícias novas não entram directamente no `index.html`. Vão para `site-novo/rascunhos.json` (uma lista com os mesmos campos, mais `criado`, a data e hora em que foram escritas, e `av`, o motivo quando precisam do sim do Adilson).
+
+O Adilson abre https://mahungu.xyz/redaccao/, carrega a foto de cada uma, escreve o crédito e publica. Publicar passa a notícia de `rascunhos.json` para `site-novo/noticias.json`, e o `build.py` junta o que está em `noticias.json` ao site. A foto fica em `img/<k>.jpg` e o crédito no campo `g`.
+
+Um rascunho sem `av` que fique de uma corrida para a seguinte é publicado pela tarefa diária tal como está, com ou sem foto. Um rascunho com `av` nunca é publicado sem o Adilson.
+
 ## Publicar
 
 ```
