@@ -13,6 +13,7 @@ from pathlib import Path
 AQUI = Path(__file__).parent
 SAI = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'dist'
 DOM = 'mahungu.xyz'
+ADS = 'ca-pub-1584904220097610'  # Google AdSense
 URL = 'https://' + DOM
 ANO, MES, MESN = 2026, 'Dezembro', 12
 
@@ -118,6 +119,7 @@ def cabeca(titulo, desc, caminho, img='', tipo='website', extra=''):
 <meta property="og:site_name" content="Mahungu"><meta property="og:type" content="{tipo}"><meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{URL}{caminho}"><meta property="og:image" content="{og}"><meta property="og:locale" content="pt_MZ"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#030036">
 {FONTES}
+<meta name="google-adsense-account" content="{ADS}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>
 {extra}'''
 
 
@@ -222,6 +224,7 @@ escreve('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="h
         ''.join(f'<url><loc>{URL}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n' for u, d in urls) + '</urlset>\n')
 escreve('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
 escreve('CNAME', DOM + '\n')
+escreve('ads.txt', f'google.com, {ADS[3:]}, DIRECT, f08c47fec0942fa0\n')
 escreve('.nojekyll', '')
 BAND = re.findall(r'<path[^>]*>', LOGO)[0]
 escreve('favicon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -282 1060 1000"><rect x="-30" y="-282" width="1060" height="1000" fill="#030036"/>{BAND}</svg>')
