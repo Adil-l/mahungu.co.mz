@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-MZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redacção | Mahungu</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--lj:#ff5e32;--nt:#030036;--ink:#0c0830;--mu:#5b5772;--ln:#d9d6e4;--ct:#c63a0c;--tt:"Familjen Grotesk",Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--tt);font-weight:600;letter-spacing:-.02em;text-wrap:balance}button,input{font:inherit;color:inherit}
+header{background:var(--nt);color:#fff;padding:20px max(20px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}header a{color:#fff;font-weight:600;text-decoration:none}header a:hover{color:#ff7d58}header h1{font-size:24px}
+main{padding:40px max(20px,calc((100vw - 1080px)/2)) 96px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;font-weight:600;border:0;background:var(--lj);color:#030036;cursor:pointer}.bt:hover{background:#ff7d58}.bt.o{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}.bt.o:hover{background:#f1eff7}.bt:disabled{opacity:.5;cursor:default}
+.tp{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:2px solid var(--ink)}.tp h2{font-size:32px}
+#st{color:var(--mu);font-size:14px;margin-top:16px;min-height:21px}#st.er{color:#b3261e;font-weight:600}
+.n{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:32px 0;border-bottom:1px solid var(--ln)}
+.ft{aspect-ratio:3/2;background:#f1eff7 center/cover no-repeat;display:grid;place-items:center;color:var(--mu);font-size:14px;text-align:center;padding:12px}
+.cp{display:grid;gap:8px;margin-top:12px}.cp input[type=text]{height:44px;border:1.5px solid var(--ln);padding:0 12px;width:100%}.cp input[type=text]:focus{outline:0;border-color:var(--ink)}.cp label{font-size:14px;color:var(--mu)}
+.c{color:var(--ct);font-weight:600;font-size:14px}.n h3{font-size:24px;line-height:1.14;margin:4px 0 8px}.r{color:var(--mu)}.av{background:#fff4d6;padding:10px 12px;margin:12px 0 0;font-size:14px;font-weight:500}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}details p{margin:10px 0;max-width:68ch}.fo{font-size:14px;color:var(--mu)}.fo a{color:var(--ink)}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#ent{max-width:560px;display:grid;gap:16px}#ent input{height:48px;border:1.5px solid var(--ink);padding:0 12px;width:100%}#ent ol{margin:0;padding-left:20px;color:var(--mu)}#ent li{margin-bottom:6px}
+.vz{padding:48px 0;color:var(--mu)}
+@media(max-width:760px){.n{grid-template-columns:1fr;gap:16px}.tp h2{font-size:26px}}
+</style></head><body>
+<header><h1>Redacção Mahungu</h1><a href="/">Ver o site</a></header>
+<main>
+<section id="ent" hidden>
+<h2>Entrar</h2>
+<p>Esta página guarda as notícias que estão à espera de foto e do teu sim. Para carregar fotos e publicar precisa de uma chave do GitHub, que fica só neste navegador.</p>
+<ol><li>No GitHub, abre Settings, Developer settings, Personal access tokens, Fine-grained tokens e cria um token novo.</li><li>Em Repository access escolhe só o repositório mahungu.co.mz.</li><li>Em Permissions, dá Read and write a Contents. Mais nada.</li><li>Copia o token e cola-o aqui em baixo.</li></ol>
+<input id="tk" type="password" placeholder="github_pat_…" autocomplete="off" aria-label="Chave do GitHub">
+<div><button class="bt" id="en">Guardar e entrar</button></div>
+</section>
+<section id="pa" hidden>
+<div class="tp"><h2 id="ti">À espera</h2><div class="ac" style="margin:0"><button class="bt" id="pt">Publicar todas</button><button class="bt o" id="sa">Sair</button></div></div>
+<p id="st" role="status"></p>
+<div id="li"></div>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),API='https://api.github.com/repos/Adil-l/mahungu.co.mz/contents/site-novo/',BR='site-novo',MS='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' ');
+let tok=null;try{tok=localStorage.getItem('mh_tok')}catch(e){}
+let R=[],P=[],shaR=null,shaP=null;const loc={};
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>`&#${m.charCodeAt()};`),st=(t,er)=>{$('st').textContent=t;$('st').className=er?'er':''};
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode(...u8.subarray(i,i+8192));return btoa(s)},enc=s=>b64(new TextEncoder().encode(s)),dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const gh=async(p,o={})=>{const r=await fetch(API+p+(o.method?'':'?ref='+BR+'&t='+Date.now()),{...o,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}});if(r.status===401||r.status===403)throw new Error('O GitHub recusou a chave. Confirma que tem Read and write em Contents para este repositório.');return r};
+const ler=async p=>{const r=await gh(p);if(r.status===404)return [[],null];if(!r.ok)throw new Error('Não deu para ler '+p+' ('+r.status+').');const j=await r.json();return [JSON.parse(dec(j.content)||'[]'),j.sha]};
+const gravar=async(p,b,sha,msg)=>{const r=await gh(p,{method:'PUT',body:JSON.stringify({message:msg,content:b,branch:BR,...(sha?{sha}:{})})});if(!r.ok)throw new Error('Não deu para gravar '+p+' ('+r.status+'). Tenta outra vez.');return (await r.json()).content.sha};
+const js=a=>enc(JSON.stringify(a,null,1)+'\n');
+const carrega=async()=>{st('A carregar…');[[R,shaR],[P,shaP]]=[await ler('rascunhos.json'),await ler('noticias.json')];desenha();st(R.length?'':'')};
+const cartao=(a,pub)=>`<article class="n" data-k="${esc(a.k)}"><div><div class="ft" style="${loc[a.k]?`background-image:url(${loc[a.k]})`:a.f?`background-image:url(https://raw.githubusercontent.com/Adil-l/mahungu.co.mz/${BR}/site-novo/img/${esc(a.k)}.jpg)`:''}">${loc[a.k]||a.f?'':'Sem foto'}</div>
+<div class="cp"><input type="file" accept="image/*" aria-label="Foto para: ${esc(a.t)}"><label>Crédito da foto<input type="text" value="${esc(a.g||'')}" placeholder="Nome do fotógrafo / origem"></label><button class="bt o" data-a="foto">Carregar foto</button></div></div>
+<div><p class="c">${esc(a.e)} · ${a.d} ${MS[(a.m||12)-1]}</p><h3>${esc(a.t)}</h3><p class="r">${esc(a.r)}</p>${a.av?`<p class="av">Precisa do teu sim: ${esc(a.av)}</p>`:''}
+<details><summary>Ler o texto</summary>${a.x.map(p=>`<p>${esc(p)}</p>`).join('')}${a.h?`<p><b>${esc(a.h)}</b> ${esc(a.u)}</p>`:''}<p class="fo">Fontes: ${a.s.map(s=>s[1]?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s[0])).join(', ')}</p></details>
+${pub?`<div class="ac"><a class="bt o" href="/n/${esc(a.k)}/" target="_blank">Ver no site</a></div>`:`<div class="ac"><button class="bt" data-a="pub">Publicar</button><button class="bt o" data-a="fora">Não publicar</button></div>`}</div></article>`;
+const desenha=()=>{$('ti').textContent=R.length?(R.length===1?'Uma notícia à espera':R.length+' notícias à espera'):'Nada à espera';$('pt').hidden=!R.some(a=>!a.av);
+const sem=P.filter(a=>!a.f).slice(0,12);$('li').innerHTML=(R.map(a=>cartao(a)).join('')||'<p class="vz">Quando houver notícias novas preparadas, aparecem aqui antes de irem para o site.</p>')+(sem.length?`<div class="tp" style="margin-top:64px"><h2>Já publicadas, sem foto</h2></div>`+sem.map(a=>cartao(a,1)).join(''):'')};
+const reduz=f=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const e=Math.min(1,1600/i.naturalWidth),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*e);c.height=Math.round(i.naturalHeight*e);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.84);ok(u)};i.onerror=()=>no(new Error('Este ficheiro não é uma imagem que o navegador consiga abrir.'));i.src=URL.createObjectURL(f)});
+const ocupa=async(b,f)=>{document.querySelectorAll('.bt').forEach(x=>x.disabled=true);try{await f()}catch(e){st(e.message,1)}document.querySelectorAll('.bt').forEach(x=>x.disabled=false)};
+$('li').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const n=b.closest('.n'),k=n.dataset.k,a=b.dataset.a,emR=R.some(x=>x.k===k);ocupa(b,async()=>{
+if(a==='foto'){const f=n.querySelector('input[type=file]').files[0],g=n.querySelector('input[type=text]').value.trim();if(!f&&!g)throw new Error('Escolhe primeiro uma imagem.');
+if(f){st('A carregar a foto…');const u=await reduz(f),r=await gh('img/'+k+'.jpg'),sha=r.ok?(await r.json()).sha:null;await gravar('img/'+k+'.jpg',u.split(',')[1],sha,'Foto: '+k);loc[k]=u}
+st('A guardar o crédito…');if(emR){[R,shaR]=await ler('rascunhos.json');const x=R.find(x=>x.k===k);if(x){x.f=x.f||!!f||undefined;if(f)x.f=true;x.g=g||x.g||'Direitos reservados'}shaR=await gravar('rascunhos.json',js(R),shaR,'Foto e crédito: '+k)}
+else{[P,shaP]=await ler('noticias.json');const x=P.find(x=>x.k===k);if(x){if(f)x.f=true;x.g=g||x.g||'Direitos reservados'}shaP=await gravar('noticias.json',js(P),shaP,'Foto e crédito: '+k)}
+desenha();st(emR?'Foto guardada. Entra no site quando publicares a notícia.':'Foto guardada. Aparece no site dentro de um ou dois minutos.')}
+if(a==='pub')await publica([k]);
+if(a==='fora'){[R,shaR]=await ler('rascunhos.json');R=R.filter(x=>x.k!==k);shaR=await gravar('rascunhos.json',js(R),shaR,'Não publicar: '+k);desenha();st('Tirada da lista. Não foi publicada.')}})};
+const publica=async ks=>{st('A publicar…');[[R,shaR],[P,shaP]]=[await ler('rascunhos.json'),await ler('noticias.json')];const V=R.filter(x=>ks.includes(x.k));if(!V.length)throw new Error('Já não está na lista.');
+P=[...V.map(({av,criado,...x})=>x),...P.filter(x=>!ks.includes(x.k))];R=R.filter(x=>!ks.includes(x.k));shaP=await gravar('noticias.json',js(P),shaP,'Publicar: '+ks.join(', '));shaR=await gravar('rascunhos.json',js(R),shaR,'Publicadas: '+ks.join(', '));desenha();st((V.length===1?'Publicada.':V.length+' publicadas.')+' Aparece no site dentro de um ou dois minutos.')};
+$('pt').onclick=e=>ocupa(e.target,()=>publica(R.filter(a=>!a.av).map(a=>a.k)));
+$('sa').onclick=()=>{try{localStorage.removeItem('mh_tok')}catch(e){}tok=null;abre()};
+$('en').onclick=()=>{const v=$('tk').value.trim();if(!v)return;tok=v;try{localStorage.setItem('mh_tok',v)}catch(e){}$('tk').value='';abre()};
+const abre=()=>{$('ent').hidden=!!tok;$('pa').hidden=!tok;if(tok)carrega().catch(e=>{st(e.message,1);$('li').innerHTML=''})};
+abre();
+}</script></body></html>

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /redaccao/
 
 Sitemap: https://mahungu.xyz/sitemap.xml
