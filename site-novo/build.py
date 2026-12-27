@@ -15,7 +15,8 @@ SAI = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'dist'
 DOM = 'mahungu.xyz'
 ADS = 'ca-pub-1584904220097610'  # Google AdSense
 URL = 'https://' + DOM
-ANO, MES, MESN = 2026, 'Dezembro', 12
+ANO = 2026
+MESES = 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split()
 
 C = 'https://commons.wikimedia.org/wiki/File:'
 # chave: (crédito, página de origem)
@@ -85,6 +86,12 @@ for a in A:
     a['foto'] = a['k'] in FOTOS
     if a['foto']:
         a['g'] = FOTOS[a['k']][0]
+for a in A:
+    a.setdefault('m', 12)
+    a.setdefault('y', 2026)
+    a['iso'] = f"{a['y']}-{a['m']:02d}-{a['d']:02d}"
+    a['curta'] = f"{a['d']} {MESES[a['m'] - 1][:3]}"
+    a['longa'] = f"{a['d']} de {MESES[a['m'] - 1]} de {a['y']}"
 LST = [B[k] for k in OR]
 assert len(LST) == len(A)
 
@@ -133,7 +140,7 @@ def lista(L):
     out = []
     for a in L:
         mi = f'<img class="mi" src="/img/{a["k"]}.jpg" alt="" loading="lazy">' if a['foto'] else ''
-        out.append(f'<li><a href="/n/{a["k"]}/"><p class="c">{a["e"]}</p><h3 class="t2">{a["t"]}</h3><p class="d">{a["d"]} Dez</p>{mi}</a></li>')
+        out.append(f'<li><a href="/n/{a["k"]}/"><p class="c">{a["e"]}</p><h3 class="t2">{a["t"]}</h3><p class="d">{a["curta"]}</p>{mi}</a></li>')
     return ''.join(out)
 
 
@@ -175,7 +182,7 @@ escreve('index.html', H)
 # ---------- notícias ----------
 for a in A:
     k = a['k']
-    outros = sorted([b for b in LST if b is not a], key=lambda b: (-((b['c'] == a['c']) + (b['o'] == a['o'])), -b['d']))[:4]
+    outros = sorted([b for b in LST if b is not a], key=lambda b: (-((b['c'] == a['c']) + (b['o'] == a['o'])), -int(b['iso'].replace('-', ''))))[:4]
     resumo = f"{a['t']}\n\n{a['r']}\n\n{URL}/n/{k}/"
     pq = k in ('ferroviario', 'volei', 'lam', 'eastwood')
     fig = ''
@@ -186,7 +193,7 @@ for a in A:
         fig = f'<figure class="vd"><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="Vídeo: {esc(quem)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption class="d">Vídeo: {esc(quem)}, no YouTube</figcaption></figure>'
     fontes = ', '.join(f'<a href="{esc(s[1])}" target="_blank" rel="noopener">{s[0]}</a>' if len(s) > 1 and s[1] else s[0] for s in a['s'])
     ctx = f'<h2 class="t1">{a["h"]}</h2><p>{a["u"]}</p>' if a.get('h') else ''
-    data = f'{ANO}-{MESN:02d}-{a["d"]:02d}'
+    data = a['iso']
     ld = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': a['t'], 'description': a['r'],
           'datePublished': data, 'inLanguage': 'pt-MZ', 'mainEntityOfPage': f'{URL}/n/{k}/',
           'author': {'@type': 'Organization', 'name': 'Mahungu', 'url': URL},
@@ -197,7 +204,7 @@ for a in A:
     escreve(f'n/{k}/index.html', cabeca(a['t'] + ' | Mahungu', a['r'], f'/n/{k}/', k if a['foto'] else '', 'article',
             f'<meta property="article:published_time" content="{data}"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>') + ESTILOS + EXTRA + f'''</head><body>
 {topo(frase)}
-<main class="w" id="ar"><article class="gr"><div class="at"><p class="c">{a["e"]}</p><h1 class="t0">{a["t"]}</h1><p class="ld">{a["r"]}</p></div>{fig}<div class="me"><p class="d">Mahungu, <time datetime="{data}">{a["d"]} de {MES} de {ANO}</time></p><div class="sh"><a class="bt" href="https://wa.me/?text={urllib.parse.quote(resumo)}" target="_blank" rel="noopener">Contar no WhatsApp</a><button class="bt o" id="cp" data-t="{esc(resumo)}">Copiar resumo</button></div></div>
+<main class="w" id="ar"><article class="gr"><div class="at"><p class="c">{a["e"]}</p><h1 class="t0">{a["t"]}</h1><p class="ld">{a["r"]}</p></div>{fig}<div class="me"><p class="d">Mahungu, <time datetime="{data}">{a["longa"]}</time></p><div class="sh"><a class="bt" href="https://wa.me/?text={urllib.parse.quote(resumo)}" target="_blank" rel="noopener">Contar no WhatsApp</a><button class="bt o" id="cp" data-t="{esc(resumo)}">Copiar resumo</button></div></div>
 <div class="tx2">{''.join(f'<p>{p}</p>' for p in a['x'])}{ctx}<p class="fo">Fontes: {fontes}</p></div><div class="li"><h2 class="t1">Conta-me mais</h2><ol>{lista(outros)}</ol></div></article></main>
 {PE}
 {ERRO}<script>document.getElementById('cp').onclick=async e=>{{try{{await navigator.clipboard.writeText(e.target.dataset.t);e.target.textContent='Copiado'}}catch(x){{e.target.textContent='Não deu para copiar'}}}}</script></body></html>''')
@@ -219,7 +226,7 @@ for f in sorted((AQUI / 'paginas').glob('*.html')):
 
 # ---------- ficheiros de serviço ----------
 fixas = [f.stem for f in (AQUI / 'paginas').glob('*.html') if f.stem != '404']
-urls = [('/', f'{ANO}-{MESN:02d}-{max(a["d"] for a in A):02d}')] + [(f'/n/{a["k"]}/', f'{ANO}-{MESN:02d}-{a["d"]:02d}') for a in LST] + [(f'/{p}/', '') for p in sorted(fixas)]
+urls = [('/', max(a['iso'] for a in A))] + [(f'/n/{a["k"]}/', a['iso']) for a in LST] + [(f'/{p}/', '') for p in sorted(fixas)]
 escreve('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'<url><loc>{URL}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n' for u, d in urls) + '</urlset>\n')
 escreve('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
