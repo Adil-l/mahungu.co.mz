@@ -39,6 +39,10 @@ FOTOS = {
     'bebidas': ('PattayaPatrol, CC BY-SA 4.0 (imagem ilustrativa)', C + 'DFC_0603_Bottles_of_liquor_lined_up_on_a_backlit_bar_shelf_glowing_in_cool_blue_light.jpg'),
     'cinema': ('Jcornelius, CC BY-SA 3.0 (arquivo)', C + 'Cinema_Scala_Maputo.jpg'),
     'mandlakazi': ('Erik Cleves Kristensen, CC BY 2.0 (arquivo)', C + 'EN1_close_to_Xai-Xai_(2488716927).jpg'),
+    'amazonia': ('NASA, MODIS Land Rapid Response Team, domínio público (arquivo)', C + 'Record-setting_Drought_in_Brazil_(MODIS).jpg'),
+    'droga': ('Ana Raquel S. Hernandes, CC BY-SA 2.0 (arquivo)', C + 'Conselho_Municipal_de_Inhambane_(8358204002).jpg'),
+    'artes': ('Gustavo Sugahara, CC BY 2.0 (arquivo)', C + 'The_Independence_Square_(7667683818).jpg'),
+    'lam': ('Pedro Aragão, CC BY-SA 3.0 (arquivo, 1993)', C + 'LAM_Mozambique_Airlines_Boeing_767-200ER_EI-CEM_FAO_1993.png'),
     'chips': ('Radiotrefoil, CC BY-SA 4.0 (imagem ilustrativa)', C + 'Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg'),
 }
 VIDEOS = {'niassa': ('ncbTqTUxIdo', 'STV Notícias'), 'barragem': ('qrksmor3VK0', 'Televisão de Moçambique')}
@@ -48,6 +52,18 @@ LU = {'mocambique': 'de Moçambique', 'africa': 'de África', 'mundo': 'do mundo
 
 T = (AQUI / 'index.html').read_text()
 FOTOS = {k: v for k, v in FOTOS.items() if (AQUI / 'img' / f'{k}.jpg').exists()}
+# fotos postas à mão em img/ (chave.jpg); crédito em img/creditos.txt, uma linha "chave: crédito"
+CRED = {}
+if (AQUI / 'img' / 'creditos.txt').exists():
+    for linha in (AQUI / 'img' / 'creditos.txt').read_text().splitlines():
+        if ':' in linha and not linha.lstrip().startswith('#'):
+            c, v = linha.split(':', 1)
+            CRED[c.strip()] = v.strip()
+for f in sorted((AQUI / 'img').glob('*.jpg')):
+    if f.stem in CRED:
+        FOTOS[f.stem] = (CRED[f.stem], '')
+    elif f.stem not in FOTOS:
+        FOTOS[f.stem] = ('Direitos reservados', '')
 
 
 def troca(s, a, b, n=1):
@@ -132,7 +148,7 @@ if SAI.exists():
             shutil.rmtree(x) if x.is_dir() else x.unlink()
 SAI.mkdir(parents=True, exist_ok=True)
 (SAI / 'img').mkdir(exist_ok=True)
-for k in FOTOS:
+for k in list(FOTOS):
     shutil.copy(AQUI / 'img' / f'{k}.jpg', SAI / 'img' / f'{k}.jpg')
 
 # ---------- página inicial ----------
@@ -190,7 +206,7 @@ for f in sorted((AQUI / 'paginas').glob('*.html')):
     tit, desc = re.search(r'<!--\s*(.*?)\s*\|\s*(.*?)\s*-->', corpo).groups()
     corpo = corpo.split('-->', 1)[1].strip()
     if f.stem == 'sobre':
-        cred = ''.join(f'<li>{B[k]["t"]}: {(f"<a href={chr(34)}{esc(u)}{chr(34)} target=_blank rel=noopener>{esc(g)}</a>" if u else esc(g))}</li>' for k, (g, u) in FOTOS.items())
+        cred = ''.join(f'<li>{B[k]["t"]}: {(f"<a href={chr(34)}{esc(u)}{chr(34)} target=_blank rel=noopener>{esc(g)}</a>" if u else esc(g))}</li>' for k, (g, u) in FOTOS.items() if k in B)
         corpo = corpo.replace('<!--CREDITOS-->', f'<ul>{cred}</ul>')
     frase = '<span class="ini">Conta-me </span><a class="p" href="/">tudo</a> <a class="p" href="/">de todo o lado</a>'
     pagina = cabeca(tit + ' | Mahungu', desc, f'/{f.stem}/' if f.stem != '404' else '/404.html') + ESTILOS + EXTRA + f'''</head><body>

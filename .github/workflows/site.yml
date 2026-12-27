@@ -1,0 +1,24 @@
+name: Publicar site
+on:
+  push:
+    branches: [site-novo]
+    paths: ['site-novo/**', '.github/workflows/site.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: site-publicado
+          path: pub
+      - run: python3 site-novo/build.py pub
+      - run: |
+          cd pub
+          git config user.name "Mahungu"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Site construído a partir de ${GITHUB_SHA::7}"
+          git push

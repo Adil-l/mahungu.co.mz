@@ -1,0 +1,3 @@
+# Fotos postas à mão: guarda a foto como <chave>.jpg nesta pasta e escreve aqui o crédito.
+# Exemplo:
+# altman: Nome do fotógrafo / Agência
