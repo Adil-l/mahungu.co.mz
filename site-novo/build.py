@@ -57,7 +57,7 @@ T = (AQUI / 'index.html').read_text()
 NOVAS = json.loads((AQUI / 'noticias.json').read_text() or '[]') if (AQUI / 'noticias.json').exists() else []
 if NOVAS:
     NOVAS.sort(key=lambda n: (n.get('y', 2026), n.get('m', 12), n['d']), reverse=True)
-    limpa = lambda n: {k: v for k, v in n.items() if k not in ('f', 'av', 'criado')}
+    limpa = lambda n: {k: v for k, v in n.items() if k not in ('f', 'av', 'criado', 'gu')}
     assert T.count('const A=[\n') == 1 and T.count("const OR='") == 1
     T = T.replace('const A=[\n', 'const A=[\n' + ',\n'.join(json.dumps(limpa(n), ensure_ascii=False, separators=(',', ':')) for n in NOVAS) + ',\n')
     T = T.replace("const OR='", "const OR='" + ' '.join(n['k'] for n in NOVAS) + ' ')
@@ -70,9 +70,10 @@ if (AQUI / 'img' / 'creditos.txt').exists():
             c, v = linha.split(':', 1)
             CRED[c.strip()] = v.strip()
 CRED.update({n['k']: n['g'] for n in NOVAS if n.get('g')})
+ORIG = {n['k']: n['gu'] for n in NOVAS if n.get('gu')}  # página de origem da foto
 for f in sorted((AQUI / 'img').glob('*.jpg')):
     if f.stem in CRED:
-        FOTOS[f.stem] = (CRED[f.stem], '')
+        FOTOS[f.stem] = (CRED[f.stem], ORIG.get(f.stem, ''))
     elif f.stem not in FOTOS:
         FOTOS[f.stem] = ('Direitos reservados', '')
 

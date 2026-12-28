@@ -60,8 +60,8 @@ const ocupa=async(b,f)=>{document.querySelectorAll('.bt').forEach(x=>x.disabled=
 $('li').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const n=b.closest('.n'),k=n.dataset.k,a=b.dataset.a,emR=R.some(x=>x.k===k);ocupa(b,async()=>{
 if(a==='foto'){const f=n.querySelector('input[type=file]').files[0],g=n.querySelector('input[type=text]').value.trim();if(!f&&!g)throw new Error('Escolhe primeiro uma imagem.');
 if(f){st('A carregar a foto…');const u=await reduz(f),r=await gh('img/'+k+'.jpg'),sha=r.ok?(await r.json()).sha:null;await gravar('img/'+k+'.jpg',u.split(',')[1],sha,'Foto: '+k);loc[k]=u}
-st('A guardar o crédito…');if(emR){[R,shaR]=await ler('rascunhos.json');const x=R.find(x=>x.k===k);if(x){x.f=x.f||!!f||undefined;if(f)x.f=true;x.g=g||x.g||'Direitos reservados'}shaR=await gravar('rascunhos.json',js(R),shaR,'Foto e crédito: '+k)}
-else{[P,shaP]=await ler('noticias.json');const x=P.find(x=>x.k===k);if(x){if(f)x.f=true;x.g=g||x.g||'Direitos reservados'}shaP=await gravar('noticias.json',js(P),shaP,'Foto e crédito: '+k)}
+st('A guardar o crédito…');if(emR){[R,shaR]=await ler('rascunhos.json');const x=R.find(x=>x.k===k);if(x){x.f=x.f||!!f||undefined;if(f){x.f=true;delete x.gu}x.g=g||x.g||'Direitos reservados'}shaR=await gravar('rascunhos.json',js(R),shaR,'Foto e crédito: '+k)}
+else{[P,shaP]=await ler('noticias.json');const x=P.find(x=>x.k===k);if(x){if(f){x.f=true;delete x.gu}x.g=g||x.g||'Direitos reservados'}shaP=await gravar('noticias.json',js(P),shaP,'Foto e crédito: '+k)}
 desenha();st(emR?'Foto guardada. Entra no site quando publicares a notícia.':'Foto guardada. Aparece no site dentro de um ou dois minutos.')}
 if(a==='pub')await publica([k]);
 if(a==='fora'){[R,shaR]=await ler('rascunhos.json');R=R.filter(x=>x.k!==k);shaR=await gravar('rascunhos.json',js(R),shaR,'Não publicar: '+k);desenha();st('Tirada da lista. Não foi publicada.')}})};

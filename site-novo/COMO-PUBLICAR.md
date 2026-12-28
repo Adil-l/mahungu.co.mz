@@ -30,7 +30,15 @@ As notícias novas não entram directamente no `index.html`. Vão para `site-nov
 
 O Adilson abre https://mahungu.xyz/redaccao/, carrega a foto de cada uma, escreve o crédito e publica. Publicar passa a notícia de `rascunhos.json` para `site-novo/noticias.json`, e o `build.py` junta o que está em `noticias.json` ao site. A foto fica em `img/<k>.jpg` e o crédito no campo `g`.
 
-Um rascunho sem `av` que fique de uma corrida para a seguinte é publicado pela tarefa diária tal como está, com ou sem foto. Um rascunho com `av` nunca é publicado sem o Adilson.
+A tarefa diária publica logo as notícias sem `av`, directamente em `noticias.json`, com ou sem foto (autorizado pelo Adilson a 28 de Dezembro de 2026). Só as que têm `av` ficam em `rascunhos.json`, e essas nunca são publicadas sem o Adilson.
+
+## Fotos postas pela tarefa diária
+
+- Só fotos de licença livre (domínio público, CC0, CC BY, CC BY-SA), com a licença e o autor confirmados na página do ficheiro. O Wikimedia Commons é o primeiro sítio a procurar.
+- A foto tem de ter ligação clara com a notícia: o lugar, a instituição ou o assunto. Se não houver uma boa, a notícia sai sem foto.
+- Não usar imagens geradas por IA, fotos de outros jornais ou agências, nem fotos que identifiquem vítimas ou menores. Uma foto de arquivo nunca pode parecer o acontecimento: dizer "arquivo", o lugar ou "imagem ilustrativa" no crédito.
+- Guardar em `img/<k>.jpg` (até 1280 px de largura) e preencher `f: true`, `g` (autor, licença e nota) e `gu` (ligação à página de origem).
+- O Commons limita os pedidos: fazer poucos, espaçados, e usar miniaturas de 960 ou 1280 px. Se responder 429, não insistir.
 
 ## Publicar
 
