@@ -1,0 +1,54 @@
+# Mahungu
+
+> Conta-me tudo, de todo o lado. Notícias de Moçambique, de África e do mundo, escritas pela Mahungu a partir de várias fontes, com as fontes à vista.
+
+Site de notícias feito em Moçambique, em português. Cada notícia indica as suas fontes no fim.
+
+## Sobre
+
+- [Quem somos e como escrevemos](https://mahungu.xyz/sobre/)
+- [Contacto e correcções](https://mahungu.xyz/contacto/)
+- [RSS](https://mahungu.xyz/rss.xml)
+
+## Notícias recentes
+
+- [Clínicas privadas ficam proibidas de exigir caução para atender urgências](https://mahungu.xyz/n/clinicas/): O novo regulamento do sector privado de saúde foi aprovado a 14 de Dezembro e entra em vigor em Março de 2027. Nas cirurgias e internamentos marcados, a caução não pode passar de metade do orçamento.
+- [Quinta-feira, 31 de Dezembro, é dia de tolerância de ponto](https://mahungu.xyz/n/tolerancia/): A medida vale para o sector público e para o privado, mas não para os serviços que não podem parar, como hospitais, transportes e bombas de combustível.
+- [Estratégia do Governo admite comprar o Hotel Glória e entregar os centros de conferências a privados](https://mahungu.xyz/n/gloria/): O documento, a que a Lusa teve acesso, quer criar em Maputo uma zona de congressos à volta do Centro Joaquim Chissano e propõe uma empresa pública para gerir estes espaços.
+- [Fronteiras registaram mais de 61 mil viajantes em três dias de Natal](https://mahungu.xyz/n/viajantes/): Metade passou por Ressano Garcia. O maior movimento ainda está para vir: o regresso, de 2 a 5 de Janeiro.
+- [Geny Catamo pode ser titular no dérbi Benfica–Sporting desta noite](https://mahungu.xyz/n/derbi/): O jogo é no Estádio da Luz, às 22h45 de Maputo. O Sporting, terceiro, está a sete pontos do Benfica.
+- [Sul da Austrália em risco "catastrófico" de incêndios](https://mahungu.xyz/n/incendios/): Vitória e a Austrália do Sul proibiram qualquer fogo ao ar livre e pediram a quem vive nas zonas de maior risco que saia de casa.
+- [Regulador britânico: não dê a senha do banco a um agente de IA](https://mahungu.xyz/n/fca/): A autoridade financeira do Reino Unido diz que pedir ajuda a uma IA é uma coisa e deixá-la agir sozinha é outra. O HSBC já proibiu o uso de agentes nas contas.
+- [Zâmbia: sociedade civil junta-se contra o fim do limite de mandatos presidenciais](https://mahungu.xyz/n/zambia/): O Parlamento pediu uma revisão da Constituição que pode abrir a porta a um terceiro mandato de Hakainde Hichilema. A Presidência diz que nada tem a ver com a campanha.
+- [Cuba corta relações com os Estados Unidos depois do ataque a Havana](https://mahungu.xyz/n/havana/): Havana vai dar um prazo para os diplomatas americanos saírem e suspendeu os voos de repatriamento de migrantes. Rússia, China e França condenaram o ataque.
+- [ONU alerta para o aumento das detenções e dos ataques a pessoas LGBTIQ+](https://mahungu.xyz/n/turk/): O alto-comissário Volker Türk cita o Senegal, com várias centenas de detidos desde Fevereiro, e o Gana, onde uma lei restritiva espera a decisão do Presidente.
+- [Festas: hospitais receberam 11.533 casos de trauma em sete dias, quase o dobro de 2025](https://mahungu.xyz/n/trauma/): O balanço preliminar do Ministério da Saúde conta 55 mortos entre 20 e 26 de Dezembro. Pela primeira vez, os acidentes de mota passaram os de carro.
+- [Dívida interna da Petromoc mais do que duplicou em três meses](https://mahungu.xyz/n/petromoc/): Subiu 127% entre Julho e Setembro, para 2,62 mil milhões de meticais, segundo o boletim da dívida do Ministério das Finanças.
+- [Edil de Maputo quer tolerância zero às cobranças ilícitas na Polícia Municipal](https://mahungu.xyz/n/edil/): Rasaque Manhique falou aos agentes numa parada, na segunda-feira. Também pediu mão firme no ruído, no lixo dos restaurantes e no estacionamento nos passeios.
+- [Época chuvosa já fez 71 mortos e afectou mais de 36 mil pessoas desde Outubro](https://mahungu.xyz/n/chuvas/): O balanço é do INGD. No dia de Natal eram 66 mortos; há ainda 98 feridos e seis desaparecidos.
+- [Sudão declara a Etiópia "Estado agressor"; milhares fogem dos combates na fronteira](https://mahungu.xyz/n/gadarif/): A ONU e a União Africana pedem o fim das hostilidades no estado de Gadarif. A Etiópia nega que o ataque das RSF tenha partido do seu território.
+- [CAN 2027: Motsepe vai inspeccionar o Quénia, a Tanzânia e o Uganda em Janeiro](https://mahungu.xyz/n/motsepe/): A seis meses do torneio, mantêm-se as dúvidas sobre se os três países estarão prontos. O anfitrião de 2028 é anunciado até ao fim de Fevereiro.
+- [Inhambane: só uma das três bombas da cidade tem gasolina, com os turistas a chegar](https://mahungu.xyz/n/gasolina/): A província espera pouco mais de 83 mil visitantes no pico das festas. Em Maputo, Inhambane é o destino mais procurado no terminal da Junta.
+- [UEM tem mais de 900 computadores por entregar e aceita candidaturas até 31 de Dezembro](https://mahungu.xyz/n/portateis/): Os portáteis são do programa do Governo “Um Computador por Estudante do Ensino Superior”. A primeira chamada não esgotou o equipamento.
+- [Produção industrial caiu quase 30% até Setembro](https://mahungu.xyz/n/industria/): As fábricas produziram 79,3 mil milhões de meticais em nove meses, pouco mais de metade da meta do ano. Cimento e materiais de construção foram excepção.
+- [Governo prevê recorde de ouro em 2027: 1.809 quilos](https://mahungu.xyz/n/ouro/): Seria mais 44% do que o estimado para este ano. Até Setembro a produção caiu 17%, com minas paradas em Manica e no Niassa.
+- [Estados Unidos bombardeiam Havana; Cuba fala em agressão ilegal](https://mahungu.xyz/n/cuba/): Trump diz que o alvo foi o programa cubano de drones e mísseis. Washington não mostrou provas desse programa.
+- [Trump já não assina a lei dos chips para a China, mas ela avança na mesma](https://mahungu.xyz/n/chipslei/): O Presidente tinha prometido promulgar a lei. Agora diz que prejudica as relações com Pequim; deve entrar em vigor sem a sua assinatura.
+- [Trump ameaça proibir o envio de dinheiro dos EUA para a Somália](https://mahungu.xyz/n/remessas/): O Presidente americano diz que vai assinar a ordem em breve. Entre 40% e 60% das famílias somalis dependem de remessas, segundo o Banco Mundial.
+- [Moatize: 540 oleiros e agricultores vão ser compensados pela Vulcan](https://mahungu.xyz/n/vulcan/): O Governo e a mineradora assinaram um memorando de cerca de 83 milhões de meticais. Mais de 13 mil pessoas tinham reclamado.
+- [Cabo Delgado: 168 alunos que falharam os exames por causa dos ataques fazem-nos em Janeiro](https://mahungu.xyz/n/exames/): As provas estão marcadas para 11 e 12 de Janeiro, em zonas consideradas seguras. A maioria dos alunos é de Namuno.
+- [Cuba aprova um medicamento seu contra o Alzheimer](https://mahungu.xyz/n/alzheimer/): O NeuralCIM foi registado para casos ligeiros a moderados. O ensaio teve 170 doentes e os autores pedem estudos mais longos.
+- [Sérvia: professor apoiado pelos estudantes vence as presidenciais à primeira volta](https://mahungu.xyz/n/servia/): Radomir Saicic, de 65 anos, tem 83,7% na projecção de um instituto independente. O partido de Vucic boicotou a votação.
+- [Chapo eleito Líder Político Africano do Ano por revista de Londres](https://mahungu.xyz/n/chapo/): O Presidente divide a distinção com Duma Boko, do Botswana. A entrega é em Fevereiro, em Adis Abeba.
+- [Alírio Cuna, dos Mambinhas, está na mira de clubes da Europa e dos EUA](https://mahungu.xyz/n/cuna/): O extremo da Black Bulls marcou três golos no Mundial sub-17. O jornal espanhol AS fala em interesse de quatro países europeus.
+- [Ébola já matou mais de sete mil pessoas na RD Congo](https://mahungu.xyz/n/ebola/): É o segundo surto mais mortífero de sempre. Ainda não há vacina aprovada para esta variante.
+- [Niassa: 34 mortos e 16 desaparecidos em ataque a uma igreja](https://mahungu.xyz/n/niassa/): A Polícia confirmou o ataque de 20 de Dezembro em Nipepe. As famílias continuam sem notícias dos desaparecidos.
+- [Choque frontal na EN1 faz quatro mortos e 13 feridos em Mandlakazi](https://mahungu.xyz/n/mandlakazi/): As duas viaturas de passageiros incendiaram-se com o impacto.
+- [Israel mata chefe do Estado-Maior do Hezbollah perto de Beirute](https://mahungu.xyz/n/libano/): O governo libanês fala em escalada grave e violação da soberania.
+- [Chade: emboscada do Boko Haram mata 56 soldados no Lago Chade](https://mahungu.xyz/n/chade/): O exército fala também em 145 feridos e diz ter morto 200 insurgentes. Os números são todos dos militares.
+- [Natal em Gaza: dois mortos na Macia e 277 pessoas atendidas no hospital de Xai-Xai](https://mahungu.xyz/n/xaixai/): As urgências receberam vítimas de 14 acidentes de viação e de oito agressões. A Polícia promete mais fiscalização na EN1.
+- [Camarões: 21 mortos à entrada de um concerto do rapper Tiakola](https://mahungu.xyz/n/tiakola/): A multidão ficou esmagada às portas do estádio, em Yaoundé. Há 31 feridos e um inquérito aberto.
+- [DiCaprio pede que parem petróleo e gás na costa de Bazaruto](https://mahungu.xyz/n/bazaruto/): O actor diz que os testes sísmicos ameaçam a vida marinha e o sustento de quem vive da costa.
+- [Vendaval deixa mais de 400 famílias sem tecto em Massingir](https://mahungu.xyz/n/massingir/): O vento destruiu casas, cozinhas e celeiros na véspera de Natal. A contagem ainda não está fechada.
+- [Kiev volta a ser atingida por mísseis depois da trégua de Natal](https://mahungu.xyz/n/kiev/): O cessar-fogo durou 48 horas. Moscovo só admite novas pausas no Ano Novo e no Natal ortodoxo.
+- [Tempestade nos EUA cancela mais de 400 voos em plena época de festas](https://mahungu.xyz/n/tempestade/): Mais de dois mil voos atrasaram e 186 mil casas e empresas ficaram sem luz.

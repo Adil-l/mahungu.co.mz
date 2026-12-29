@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 <url><loc>https://mahungu.xyz/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/clinicas/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/tolerancia/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/gloria/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/viajantes/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/derbi/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/incendios/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/fca/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://mahungu.xyz/n/zambia/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/havana/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/turk/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/trauma/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/petromoc/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/edil/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/chuvas/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/gadarif/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/motsepe/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/gasolina/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/portateis/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/industria/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/ouro/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/cuba/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/chipslei/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://mahungu.xyz/n/remessas/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://mahungu.xyz/n/vulcan/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://mahungu.xyz/n/exames/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://mahungu.xyz/n/alzheimer/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://mahungu.xyz/n/servia/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://mahungu.xyz/n/clinicas/</loc><lastmod>2026-12-29</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-29</news:publication_date><news:title>Clínicas privadas ficam proibidas de exigir caução para atender urgências</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/tolerancia/</loc><lastmod>2026-12-29</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-29</news:publication_date><news:title>Quinta-feira, 31 de Dezembro, é dia de tolerância de ponto</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/gloria/</loc><lastmod>2026-12-29</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-29</news:publication_date><news:title>Estratégia do Governo admite comprar o Hotel Glória e entregar os centros de conferências a privados</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/viajantes/</loc><lastmod>2026-12-29</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-29</news:publication_date><news:title>Fronteiras registaram mais de 61 mil viajantes em três dias de Natal</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/derbi/</loc><lastmod>2026-12-29</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-29</news:publication_date><news:title>Geny Catamo pode ser titular no dérbi Benfica–Sporting desta noite</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/incendios/</loc><lastmod>2026-12-29</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-29</news:publication_date><news:title>Sul da Austrália em risco &quot;catastrófico&quot; de incêndios</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/fca/</loc><lastmod>2026-12-29</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-29</news:publication_date><news:title>Regulador britânico: não dê a senha do banco a um agente de IA</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/zambia/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Zâmbia: sociedade civil junta-se contra o fim do limite de mandatos presidenciais</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/havana/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Cuba corta relações com os Estados Unidos depois do ataque a Havana</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/turk/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>ONU alerta para o aumento das detenções e dos ataques a pessoas LGBTIQ+</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/trauma/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Festas: hospitais receberam 11.533 casos de trauma em sete dias, quase o dobro de 2025</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/petromoc/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Dívida interna da Petromoc mais do que duplicou em três meses</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/edil/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Edil de Maputo quer tolerância zero às cobranças ilícitas na Polícia Municipal</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/chuvas/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Época chuvosa já fez 71 mortos e afectou mais de 36 mil pessoas desde Outubro</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/gadarif/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Sudão declara a Etiópia &quot;Estado agressor&quot;; milhares fogem dos combates na fronteira</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/motsepe/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>CAN 2027: Motsepe vai inspeccionar o Quénia, a Tanzânia e o Uganda em Janeiro</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/gasolina/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Inhambane: só uma das três bombas da cidade tem gasolina, com os turistas a chegar</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/portateis/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>UEM tem mais de 900 computadores por entregar e aceita candidaturas até 31 de Dezembro</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/industria/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Produção industrial caiu quase 30% até Setembro</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/ouro/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Governo prevê recorde de ouro em 2027: 1.809 quilos</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/cuba/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Estados Unidos bombardeiam Havana; Cuba fala em agressão ilegal</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/chipslei/</loc><lastmod>2026-12-28</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-28</news:publication_date><news:title>Trump já não assina a lei dos chips para a China, mas ela avança na mesma</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/remessas/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Trump ameaça proibir o envio de dinheiro dos EUA para a Somália</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/vulcan/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Moatize: 540 oleiros e agricultores vão ser compensados pela Vulcan</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/exames/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Cabo Delgado: 168 alunos que falharam os exames por causa dos ataques fazem-nos em Janeiro</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/alzheimer/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Cuba aprova um medicamento seu contra o Alzheimer</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/servia/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Sérvia: professor apoiado pelos estudantes vence as presidenciais à primeira volta</news:title></news:news></url>
 <url><loc>https://mahungu.xyz/n/chade/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://mahungu.xyz/n/xaixai/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://mahungu.xyz/n/tiakola/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://mahungu.xyz/n/chapo/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://mahungu.xyz/n/chapo/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Chapo eleito Líder Político Africano do Ano por revista de Londres</news:title></news:news></url>
 <url><loc>https://mahungu.xyz/n/bazaruto/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://mahungu.xyz/n/massingir/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://mahungu.xyz/n/cuna/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://mahungu.xyz/n/ebola/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://mahungu.xyz/n/cuna/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Alírio Cuna, dos Mambinhas, está na mira de clubes da Europa e dos EUA</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/ebola/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Ébola já matou mais de sete mil pessoas na RD Congo</news:title></news:news></url>
 <url><loc>https://mahungu.xyz/n/kiev/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://mahungu.xyz/n/tempestade/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://mahungu.xyz/n/nacala/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://mahungu.xyz/n/carne/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://mahungu.xyz/n/radja/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://mahungu.xyz/n/volei/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://mahungu.xyz/n/niassa/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://mahungu.xyz/n/mandlakazi/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://mahungu.xyz/n/niassa/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Niassa: 34 mortos e 16 desaparecidos em ataque a uma igreja</news:title></news:news></url>
+<url><loc>https://mahungu.xyz/n/mandlakazi/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Choque frontal na EN1 faz quatro mortos e 13 feridos em Mandlakazi</news:title></news:news></url>
 <url><loc>https://mahungu.xyz/n/kinshasa/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://mahungu.xyz/n/barragem/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://mahungu.xyz/n/libano/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://mahungu.xyz/n/libano/</loc><lastmod>2026-12-27</lastmod><news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>2026-12-27</news:publication_date><news:title>Israel mata chefe do Estado-Maior do Hezbollah perto de Beirute</news:title></news:news></url>
 <url><loc>https://mahungu.xyz/n/cabo/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://mahungu.xyz/n/fronteira/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://mahungu.xyz/n/eastwood/</loc><lastmod>2026-12-23</lastmod></url>
