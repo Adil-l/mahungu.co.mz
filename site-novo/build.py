@@ -14,6 +14,7 @@ AQUI = Path(__file__).parent
 SAI = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'dist'
 DOM = 'mahungu.xyz'
 ADS = 'ca-pub-1584904220097610'  # Google AdSense
+CWA = 'b52ed775b4c24acaa998ceadd246a45d'  # Cloudflare Web Analytics (token público)
 URL = 'https://' + DOM
 ANO = 2026
 MESES = 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split()
@@ -137,6 +138,7 @@ def cabeca(titulo, desc, caminho, img='', tipo='website', extra=''):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#030036">
 {FONTES}
 <meta name="google-adsense-account" content="{ADS}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CWA}"}}'></script>
 {extra}'''
 
 
