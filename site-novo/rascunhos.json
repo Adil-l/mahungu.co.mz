@@ -29,5 +29,35 @@
   ],
   "av": "Mortos em Bauchi: as fontes abertas dizem pelo menos 20, mas há títulos de outros órgãos que falam em 21.",
   "criado": "2026-12-28T08:00+02:00"
+ },
+ {
+  "k": "clima",
+  "o": "mundo",
+  "c": "ambiente",
+  "e": "Clima",
+  "d": 29,
+  "m": 12,
+  "y": 2026,
+  "t": "Os dez piores desastres climáticos de 2026 custaram mais de 130 mil milhões de dólares",
+  "r": "As contas são da organização britânica Christian Aid. Os ciclones em Moçambique e Madagáscar entram na lista, com 2,5 mil milhões de dólares de prejuízos.",
+  "x": [
+   "Os dez desastres climáticos mais caros de 2026 causaram prejuízos directos acima dos 130 mil milhões de dólares, segundo um relatório divulgado esta terça-feira pela organização britânica Christian Aid. O total varia conforme a fonte: a Lusa escreve 136 mil milhões de dólares (127,4 mil milhões de euros) e a agência Anadolu escreve 133 mil milhões de dólares (mais de 125 mil milhões de euros).",
+   "Segundo a Lusa, a lista parte de dados da corretora de seguros Aon e é encabeçada por mais de 50 tempestades nos Estados Unidos, com mais de 54 mil milhões de dólares. Seguem-se as tempestades e cheias na Europa (26,8 mil milhões) e a seca europeia de Março a Setembro (14,5 mil milhões). Os ciclones em Moçambique e Madagáscar fecham a lista, com 2,5 mil milhões de dólares.",
+   "As contas só incluem danos materiais directos. Ficam de fora a produção perdida e outros efeitos na economia, pelo que o custo real deve ser maior, diz a organização. A Christian Aid lembra que as comunidades que menos contribuíram para a crise climática são muitas vezes as que mais pagam, e pede cortes urgentes nas emissões e que os grandes poluidores paguem a recuperação."
+  ],
+  "h": "O que não cabe nas contas",
+  "u": "O relatório, citado pela Lusa, refere também cheias recorde no sudeste de África, onde em dez dias choveu mais do que a média de um ano, e secas na Etiópia, na Somália e no Quénia, que teve a época de chuvas curtas mais seca desde 1981.",
+  "s": [
+   [
+    "Lusa, via Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-climate-disasters-caused-127-billion-euros-in-damages-lusa/"
+   ],
+   [
+    "Anadolu, via The Nation",
+    "https://nation.com.pk/29-Dec-2026/climate-disasters-cause-dollar-133bn-damage-worldwide-2026-report"
+   ]
+  ],
+  "av": "O total não bate entre fontes: a Lusa diz 136 mil milhões de dólares e a Anadolu diz 133 mil milhões.",
+  "criado": "2026-12-29T14:15+02:00"
  }
 ]
