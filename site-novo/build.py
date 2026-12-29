@@ -60,7 +60,7 @@ FOTOS = {
     'kiev': ('Sergey Galyonkin, CC BY-SA 2.0 (Kiev, arquivo de 2015)', C + 'Kyiv_skyline_(15688086793).jpg'),
     'maradona': ('Fernando Martello, CC BY-SA 4.0 (mural na Grande Buenos Aires, arquivo de 2021)', C + 'Mural_maradona_en_munro.jpg'),
     'nacala': ('Tadeu Paiva, CC BY-SA 4.0 (Nacala, arquivo de 2014)', C + 'Nacala_Porto.jpg'),
-    'chapo': ('VOA, domínio público (arquivo de 2016)', C + 'Daniel_Chapo_2016.jpg'),
+    'chapo': ('VOA, domínio público (Daniel Chapo, então governador de Inhambane, arquivo de 2016)', C + 'Daniel_Chapo_2016.jpg'),
     'cuna': ('Themisterpaps, CC BY 4.0 (Estádio do Zimpeto, arquivo de 2023)', C + 'Estádio_Nacional_do_Zimpeto.jpg'),
     'altman': ('Coolcaesar, CC BY 4.0 (sede da OpenAI em São Francisco, arquivo de 2025)', C + '1515_Third_Street.jpg'),
     'radja': ('Marten Kuilman, CC BY 2.0 (edifício da Rádio Moçambique, arquivo de 2012)', C + 'Radio_Mocambique_building_in_Maputo_2.jpg'),
