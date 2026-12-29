@@ -14,6 +14,7 @@ from pathlib import Path
 AQUI = Path(__file__).parent
 SAI = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'dist'
 DOM = 'mahungu.xyz'
+BING = '4CB185ADB32DA30CDC0114A99E6BD5AC'  # verificação do Bing Webmaster Tools (não tirar)
 ADS = 'ca-pub-1584904220097610'  # Google AdSense
 CWA = 'b52ed775b4c24acaa998ceadd246a45d'  # Cloudflare Web Analytics (token público)
 URL = 'https://' + DOM
@@ -49,6 +50,20 @@ FOTOS = {
     'artes': ('Gustavo Sugahara, CC BY 2.0 (arquivo)', C + 'The_Independence_Square_(7667683818).jpg'),
     'lam': ('Pedro Aragão, CC BY-SA 3.0 (arquivo, 1993)', C + 'LAM_Mozambique_Airlines_Boeing_767-200ER_EI-CEM_FAO_1993.png'),
     'chips': ('Radiotrefoil, CC BY-SA 4.0 (imagem ilustrativa)', C + 'Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg'),
+    'muidumbe': ('A Verdade, CC BY 2.0 (município de Mueda, distrito vizinho, arquivo de 2013)', C + 'Municipio_de_Mueda_2_(9806379953)_(2).jpg'),
+    'tiktok': ('Andersen Pecorone, CC BY 2.0 (sede da Comissão Europeia, arquivo de 2015)', C + 'Berlaymont_building_2015.jpg'),
+    'tempestade': ('Nicholas Hartmann, CC BY-SA 4.0 (aeroporto de Milwaukee, arquivo de 2008)', C + '2008_aircraft_deicing_at_gate.jpg'),
+    'carne': ('Julia Grahl, CC BY-SA 4.0 (Moçambique, arquivo de 2017; recortada)', C + 'Cattle_between_cars_in_the_middle_of_a_dirt_road.jpg'),
+    'vingadores': ('Gage Skidmore, CC BY-SA 2.0 (Joe Russo, arquivo de 2019)', C + 'Joe_Russo_(48385341031).jpg'),
+    'ebola': ('MONUSCO, CC BY-SA 2.0 (António Guterres em Mangina, RD Congo, arquivo de 2019)', C + 'SECRETARY-GENERAL’S_VISIT_TO_THE_DEMOCRATIC_REPUBLIC_OF_THE_CONGO_(48710359796).jpg'),
+    'massingir': ('Mussivane84, CC BY-SA 4.0 (Massingir, arquivo de 2017)', C + 'Barragem_massingir.jpg'),
+    'kiev': ('Sergey Galyonkin, CC BY-SA 2.0 (Kiev, arquivo de 2015)', C + 'Kyiv_skyline_(15688086793).jpg'),
+    'maradona': ('Fernando Martello, CC BY-SA 4.0 (mural na Grande Buenos Aires, arquivo de 2021)', C + 'Mural_maradona_en_munro.jpg'),
+    'nacala': ('Tadeu Paiva, CC BY-SA 4.0 (Nacala, arquivo de 2014)', C + 'Nacala_Porto.jpg'),
+    'chapo': ('VOA, domínio público (arquivo de 2016)', C + 'Daniel_Chapo_2016.jpg'),
+    'cuna': ('Themisterpaps, CC BY 4.0 (Estádio do Zimpeto, arquivo de 2023)', C + 'Estádio_Nacional_do_Zimpeto.jpg'),
+    'altman': ('Coolcaesar, CC BY 4.0 (sede da OpenAI em São Francisco, arquivo de 2025)', C + '1515_Third_Street.jpg'),
+    'radja': ('Marten Kuilman, CC BY 2.0 (edifício da Rádio Moçambique, arquivo de 2012)', C + 'Radio_Mocambique_building_in_Maputo_2.jpg'),
 }
 VIDEOS = {'niassa': ('ncbTqTUxIdo', 'STV Notícias'), 'barragem': ('qrksmor3VK0', 'Televisão de Moçambique')}
 TE = {'': 'tudo', 'actualidade': 'a actualidade', 'cultura': 'a cultura', 'desporto': 'o desporto',
@@ -181,7 +196,7 @@ for k in list(FOTOS):
 H = T
 H = re.sub(r'<!DOCTYPE html>.*?display=swap">\n',
            lambda m: cabeca('Mahungu: notícias de Moçambique, de África e do mundo',
-                            DESC, '/', extra='<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Mahungu', 'url': URL + '/', 'inLanguage': 'pt-MZ', 'publisher': ORG}, ensure_ascii=False) + '</script>'),
+                            DESC, '/', extra=f'<meta name="msvalidate.01" content="{BING}">' + '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Mahungu', 'url': URL + '/', 'inLanguage': 'pt-MZ', 'publisher': ORG}, ensure_ascii=False) + '</script>'),
            H, count=1, flags=re.S)
 H = troca(H, 'src="${a.k}.jpg"', 'src="/img/${a.k}.jpg"', 3)
 H = troca(H, 'href="#${a.k}"', 'href="/n/${a.k}/"', 2)
