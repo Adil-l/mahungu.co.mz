@@ -138,11 +138,11 @@ EXTRA = '''<style>
 PE = f'''<footer class="w" id="ft"><div class="gr"><p class="t0 fx">Conta-me tudo,<br>de todo o lado.</p>
 <nav aria-label="Temas"><h2>Temas</h2><a href="/#ver-actualidade">Actualidade</a><a href="/#ver-cultura">Cultura</a><a href="/#ver-desporto">Desporto</a><a href="/#ver-tecnologia">Tecnologia</a><a href="/#ver-economia">Economia</a><a href="/#ver-ambiente">Ambiente</a></nav>
 <nav aria-label="Lugares"><h2>Lugares</h2><a href="/#ver-tudo-em-mocambique">Moçambique</a><a href="/#ver-tudo-em-africa">África</a><a href="/#ver-tudo-em-mundo">Mundo</a></nav>
-<nav aria-label="Mahungu"><h2>Mahungu</h2><a href="/sobre/">Sobre</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">Instagram</a></nav></div>
+<nav aria-label="Mahungu"><h2>Mahungu</h2><a href="/sobre/">Sobre</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61589477546392" target="_blank" rel="noopener">Facebook</a></nav></div>
 <div class="fb"><svg viewBox="0 0 1000 436" aria-hidden="true">{LOGO.split('>', 1)[1]}<p>© {ANO} Mahungu. Textos nossos, com as fontes à vista.</p></div></footer>'''
 ERRO = "<script>document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const f=i.closest('figure');if(f)f.remove();else i.remove()},true)</script>"
 esc = html.escape
-ORG = {'@type': 'Organization', 'name': 'Mahungu', 'url': URL, 'logo': f'{URL}/og.png', 'sameAs': ['https://www.instagram.com/mahungu_mz/']}
+ORG = {'@type': 'Organization', 'name': 'Mahungu', 'url': URL, 'logo': f'{URL}/og.png', 'sameAs': ['https://www.instagram.com/mahungu_mz/', 'https://www.facebook.com/profile.php?id=61589477546392']}
 DESC = 'Conta-me tudo, de todo o lado. Notícias de Moçambique, de África e do mundo, escritas pela Mahungu a partir de várias fontes, com as fontes à vista.'
 
 
