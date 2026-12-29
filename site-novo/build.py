@@ -8,7 +8,7 @@ privacidade, termos, 404, sitemap.xml (com as marcas do Google News), rss.xml,
 llms.txt, robots.txt, a chave do IndexNow, CNAME e .nojekyll.
 Só entram fotos que estão em img/ (com direitos confirmados, ver FOTOS).
 """
-import datetime, json, os, re, shutil, subprocess, sys, html, urllib.parse
+import datetime, json, re, shutil, subprocess, sys, html, urllib.parse
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -21,9 +21,7 @@ CWA = 'b52ed775b4c24acaa998ceadd246a45d'  # Cloudflare Web Analytics (token púb
 URL = 'https://' + DOM
 INDEXNOW = 'dfb58980dcbdfa82f77d1fb4bb59939b'  # chave pública do IndexNow (o indexnow.py lê-a daqui)
 ANO = 2026
-KIT = os.environ.get('KIT_FORM', '')  # número do formulário da newsletter no Kit (público)
-if not KIT.isdigit():
-    sys.exit('Falta o número do formulário do Kit: preenche KIT em build.py')
+KIT = '10400556'  # formulário da newsletter no Kit (número público)
 MESES = 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split()
 
 C = 'https://commons.wikimedia.org/wiki/File:'
@@ -149,7 +147,7 @@ PE = f'''<footer class="w" id="ft"><div class="gr"><p class="t0 fx">Conta-me tud
 <nav aria-label="Mahungu"><h2>Mahungu</h2><a href="/sobre/">Sobre</a><a href="/newsletter/">Newsletter</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61589477546392" target="_blank" rel="noopener">Facebook</a></nav></div>
 <div class="fb"><svg viewBox="0 0 1000 436" aria-hidden="true">{LOGO.split('>', 1)[1]}<p>© {ANO} Mahungu. Textos nossos, com as fontes à vista.</p></div></footer>'''
 FORM = f'''<form class="nf" action="https://app.kit.com/forms/{KIT}/subscriptions" method="post"><label for="nm">O teu email</label><div><input id="nm" type="email" name="email_address" autocomplete="email" placeholder="nome@exemplo.com" required><button>Quero receber</button></div><p role="status">Grátis. Sais quando quiseres, com um clique. <a href="/privacidade/">Privacidade</a></p></form>
-<script>document.querySelector('.nf').onsubmit=async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),s=f.querySelector('[role=status]');b.disabled=true;s.textContent='A enviar…';let r;try{{r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'application/json'}}}})}}catch(x){{f.submit();return}}let j={{}};try{{j=await r.json()}}catch(x){{}}b.disabled=false;if(r.ok&&j.status!=='failed'){{f.querySelector('div').hidden=f.querySelector('label').hidden=true;s.className='ok';s.textContent='Falta um passo: abre o teu email e confirma a subscrição.'}}else s.textContent='Não deu para inscrever. Confere o email e tenta outra vez.'}}</script>'''
+<script>document.querySelector('.nf').onsubmit=async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),s=f.querySelector('[role=status]');b.disabled=true;s.textContent='A enviar…';let r;try{{r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'application/json'}}}})}}catch(x){{f.submit();return}}let j={{}};try{{j=await r.json()}}catch(x){{}}b.disabled=false;if(r.ok&&j.status!=='failed'){{f.querySelector('div').hidden=f.querySelector('label').hidden=true;s.className='ok';s.textContent='Falta um passo: abre o teu email e confirma a subscrição.'}}else s.textContent='Não deu para inscrever. Confere o email e tenta outra vez.'}};if(new URLSearchParams(location.search).has('confirmado')){{const f=document.querySelector('.nf'),s=f.querySelector('[role=status]');f.querySelector('div').hidden=f.querySelector('label').hidden=true;s.className='ok';s.textContent='Subscrição confirmada. Até domingo.'}}</script>'''
 NL = f'''<section class="w" id="nl" aria-labelledby="nt"><div class="gr"><div class="nx"><h2 class="t0" id="nt">Conta-me a semana.</h2><p>Um email ao domingo com o que se passou em Moçambique, em África e no mundo.</p></div>{FORM}</div></section>'''
 ERRO = "<script>document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const f=i.closest('figure');if(f)f.remove();else i.remove()},true)</script>"
 esc = html.escape
