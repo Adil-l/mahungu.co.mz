@@ -17,11 +17,19 @@ jobs:
         with:
           ref: site-publicado
           path: pub
+          fetch-depth: 2
       - run: python3 site-novo/build.py pub
-      - run: |
+      - id: publicar
+        run: |
           cd pub
           git config user.name "Mahungu"
           git config user.email "noreply@github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Site construído a partir de ${GITHUB_SHA::7}"
+          git diff --cached --quiet && exit 0
+          git commit -m "Site construído a partir de ${GITHUB_SHA::7}"
           git push || (git pull --rebase && git push)
+          echo "mudou=1" >> "$GITHUB_OUTPUT"
+      - name: Avisar o IndexNow
+        if: steps.publicar.outputs.mudou == '1'
+        continue-on-error: true
+        run: python3 site-novo/indexnow.py pub

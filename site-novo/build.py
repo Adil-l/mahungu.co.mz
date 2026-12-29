@@ -4,10 +4,11 @@
     python3 site-novo/build.py [pasta-de-saida]
 
 Sai: página inicial, uma página por notícia em /n/<chave>/, sobre, contacto,
-privacidade, termos, 404, sitemap.xml, robots.txt, CNAME e .nojekyll.
+privacidade, termos, 404, sitemap.xml (com as marcas do Google News), rss.xml,
+llms.txt, robots.txt, a chave do IndexNow, CNAME e .nojekyll.
 Só entram fotos que estão em img/ (com direitos confirmados, ver FOTOS).
 """
-import json, re, shutil, subprocess, sys, html, urllib.parse
+import datetime, json, re, shutil, subprocess, sys, html, urllib.parse
 from pathlib import Path
 
 AQUI = Path(__file__).parent
@@ -16,6 +17,7 @@ DOM = 'mahungu.xyz'
 ADS = 'ca-pub-1584904220097610'  # Google AdSense
 CWA = 'b52ed775b4c24acaa998ceadd246a45d'  # Cloudflare Web Analytics (token público)
 URL = 'https://' + DOM
+INDEXNOW = 'dfb58980dcbdfa82f77d1fb4bb59939b'  # chave pública do IndexNow (o indexnow.py lê-a daqui)
 ANO = 2026
 MESES = 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split()
 
@@ -125,6 +127,8 @@ PE = f'''<footer class="w" id="ft"><div class="gr"><p class="t0 fx">Conta-me tud
 <div class="fb"><svg viewBox="0 0 1000 436" aria-hidden="true">{LOGO.split('>', 1)[1]}<p>© {ANO} Mahungu. Textos nossos, com as fontes à vista.</p></div></footer>'''
 ERRO = "<script>document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const f=i.closest('figure');if(f)f.remove();else i.remove()},true)</script>"
 esc = html.escape
+ORG = {'@type': 'Organization', 'name': 'Mahungu', 'url': URL, 'logo': f'{URL}/og.png', 'sameAs': ['https://www.instagram.com/mahungu_mz/']}
+DESC = 'Conta-me tudo, de todo o lado. Notícias de Moçambique, de África e do mundo, escritas pela Mahungu a partir de várias fontes, com as fontes à vista.'
 
 
 def cabeca(titulo, desc, caminho, img='', tipo='website', extra=''):
@@ -135,6 +139,7 @@ def cabeca(titulo, desc, caminho, img='', tipo='website', extra=''):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{URL}{caminho}">
 <meta property="og:site_name" content="Mahungu"><meta property="og:type" content="{tipo}"><meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{URL}{caminho}"><meta property="og:image" content="{og}"><meta property="og:locale" content="pt_MZ"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large"><link rel="alternate" type="application/rss+xml" title="Mahungu" href="/rss.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#030036">
 {FONTES}
 <meta name="google-adsense-account" content="{ADS}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>
@@ -176,7 +181,7 @@ for k in list(FOTOS):
 H = T
 H = re.sub(r'<!DOCTYPE html>.*?display=swap">\n',
            lambda m: cabeca('Mahungu: notícias de Moçambique, de África e do mundo',
-                            'Conta-me tudo, de todo o lado. Notícias de Moçambique, de África e do mundo, escritas pela Mahungu a partir de várias fontes, com as fontes à vista.', '/'),
+                            DESC, '/', extra='<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Mahungu', 'url': URL + '/', 'inLanguage': 'pt-MZ', 'publisher': ORG}, ensure_ascii=False) + '</script>'),
            H, count=1, flags=re.S)
 H = troca(H, 'src="${a.k}.jpg"', 'src="/img/${a.k}.jpg"', 3)
 H = troca(H, 'href="#${a.k}"', 'href="/n/${a.k}/"', 2)
@@ -188,6 +193,10 @@ H = troca(H, "const F={c:'',l:'',q:'',n:0}", "A.forEach(a=>a.i===0?SO.add(a.k):S
 H = troca(H, "$('home').hidden=!!a;$('ar').hidden=!a;if(a){artigo(a);scrollTo(0,0)}",
           "if(a){location.replace('/n/'+h+'/');return}$('home').hidden=false;$('ar').hidden=true;if(0){}")
 H = troca(H, "vai();\n}</script>", "vai();if(location.hash==='#procurar'){history.replaceState(null,'',location.pathname);$('lb').click()}\n}</script>")
+# a lista vai também no HTML, para motores de busca e assistentes que não correm JavaScript;
+# o JavaScript esvazia-a e monta a página normal
+H = troca(H, 'id="re"></div>', f'id="re"><ol class="li">{lista(LST)}</ol></div>')
+H = troca(H, "vai();if(location.hash==='#procurar')", "$('re').innerHTML='';vai();if(location.hash==='#procurar')")
 H = re.sub(r'<footer class="w" id="ft">.*?</footer>', lambda m: EXTRA + PE, H, count=1, flags=re.S)
 escreve('index.html', H)
 
@@ -209,7 +218,7 @@ for a in A:
     ld = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': a['t'], 'description': a['r'],
           'datePublished': data, 'inLanguage': 'pt-MZ', 'mainEntityOfPage': f'{URL}/n/{k}/',
           'author': {'@type': 'Organization', 'name': 'Mahungu', 'url': URL},
-          'publisher': {'@type': 'Organization', 'name': 'Mahungu', 'url': URL}}
+          'publisher': ORG}
     if a['foto']:
         ld['image'] = f'{URL}/img/{k}.jpg'
     frase = f'<span class="ini">Conta-me </span><a class="p" href="/#ver-{a["c"]}">{TE[a["c"]]}</a> <a class="p" href="/#ver-tudo-em-{a["o"]}">{LU[a["o"]]}</a>'
@@ -238,9 +247,31 @@ for f in sorted((AQUI / 'paginas').glob('*.html')):
 
 # ---------- ficheiros de serviço ----------
 fixas = [f.stem for f in (AQUI / 'paginas').glob('*.html') if f.stem != '404']
-urls = [('/', max(a['iso'] for a in A))] + [(f'/n/{a["k"]}/', a['iso']) for a in LST] + [(f'/{p}/', '') for p in sorted(fixas)]
-escreve('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ''.join(f'<url><loc>{URL}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n' for u, d in urls) + '</urlset>\n')
+urls = [('/', max(a['iso'] for a in A), None)] + [(f'/n/{a["k"]}/', a['iso'], a) for a in LST] + [(f'/{p}/', '', None) for p in sorted(fixas)]
+# o Google só aceita marcas de notícia em artigos dos últimos dois dias
+LIMITE = (datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date() - datetime.timedelta(days=2)).isoformat()
+
+
+def url_mapa(u, d, a):
+    n = f'<news:news><news:publication><news:name>Mahungu</news:name><news:language>pt</news:language></news:publication><news:publication_date>{d}</news:publication_date><news:title>{esc(html.unescape(a["t"]))}</news:title></news:news>' if a and d >= LIMITE else ''
+    return f'<url><loc>{URL}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}{n}</url>\n'
+
+
+escreve('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' +
+        ''.join(url_mapa(*x) for x in urls) + '</urlset>\n')
+RECENTES = sorted(LST, key=lambda a: a['iso'], reverse=True)
+
+
+def item(a):
+    data = datetime.datetime.fromisoformat(a['iso'] + 'T00:00:00+02:00').strftime('%a, %d %b %Y %H:%M:%S %z')
+    return f'<item><title>{esc(html.unescape(a["t"]))}</title><link>{URL}/n/{a["k"]}/</link><guid>{URL}/n/{a["k"]}/</guid><pubDate>{data}</pubDate><description>{esc(html.unescape(a["r"]))}</description></item>\n'
+
+
+escreve('rss.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mahungu</title><link>{URL}/</link><description>{esc(DESC)}</description><language>pt-MZ</language><atom:link href="{URL}/rss.xml" rel="self" type="application/rss+xml"/>\n' +
+        ''.join(item(a) for a in RECENTES[:40]) + '</channel></rss>\n')
+escreve('llms.txt', f'# Mahungu\n\n> {DESC}\n\nSite de notícias feito em Moçambique, em português. Cada notícia indica as suas fontes no fim.\n\n## Sobre\n\n- [Quem somos e como escrevemos]({URL}/sobre/)\n- [Contacto e correcções]({URL}/contacto/)\n- [RSS]({URL}/rss.xml)\n\n## Notícias recentes\n\n' +
+        ''.join(f'- [{html.unescape(a["t"])}]({URL}/n/{a["k"]}/): {html.unescape(a["r"])}\n' for a in RECENTES[:40]))
+escreve(f'{INDEXNOW}.txt', INDEXNOW)
 escreve('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /redaccao/\n\nSitemap: {URL}/sitemap.xml\n')
 if (AQUI / 'redaccao.html').exists():
     escreve('redaccao/index.html', (AQUI / 'redaccao.html').read_text())
