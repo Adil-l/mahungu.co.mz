@@ -8,7 +8,7 @@ privacidade, termos, 404, sitemap.xml (com as marcas do Google News), rss.xml,
 llms.txt, robots.txt, a chave do IndexNow, CNAME e .nojekyll.
 Só entram fotos que estão em img/ (com direitos confirmados, ver FOTOS).
 """
-import datetime, json, re, shutil, subprocess, sys, html, urllib.parse
+import datetime, json, os, re, shutil, subprocess, sys, html, urllib.parse
 from pathlib import Path
 
 AQUI = Path(__file__).parent
@@ -20,6 +20,9 @@ CWA = 'b52ed775b4c24acaa998ceadd246a45d'  # Cloudflare Web Analytics (token púb
 URL = 'https://' + DOM
 INDEXNOW = 'dfb58980dcbdfa82f77d1fb4bb59939b'  # chave pública do IndexNow (o indexnow.py lê-a daqui)
 ANO = 2026
+KIT = os.environ.get('KIT_FORM', '')  # número do formulário da newsletter no Kit (público)
+if not KIT.isdigit():
+    sys.exit('Falta o número do formulário do Kit: preenche KIT em build.py')
 MESES = 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split()
 
 C = 'https://commons.wikimedia.org/wiki/File:'
@@ -132,14 +135,21 @@ EXTRA = '''<style>
 .fb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:80px;padding-top:24px;border-top:1px solid #2c2760;color:#a9a3d6;font-size:14px}
 .pg{padding-block:64px 96px}.pg .tx2{grid-column:3/span 8}.pg h1{grid-column:3/span 8}.pg .tx2 a,.vd a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lj);text-underline-offset:3px}.pg li{font-size:19px;line-height:1.62;margin:0 0 .5em 1.2em;list-style:disc;max-width:62ch}
 #mf a.p{color:#ff7d58}#mf a.p:hover{color:#fff}.vd{grid-column:1/-1}.vd iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+#nl{background:var(--lj);color:#030036;padding-block:80px}#nl .gr{align-items:end}.nx{grid-column:span 7}.nx p{font-size:20px;line-height:1.45;margin-top:24px;max-width:34ch}
+.nf{grid-column:8/-1;font-size:16px}.nf label{display:block;font-weight:600;margin-bottom:8px}.nf div{display:flex}.nf input{flex:1;height:56px;padding:0 16px;font:inherit;font-size:17px;color:#030036;background:#fff;border:2px solid #030036;border-right:0;border-radius:0}.nf button{height:56px;padding:0 22px;font-weight:600;background:#030036;color:#fff;white-space:nowrap}.nf button:hover{background:#1b1660}.nf button:disabled{opacity:.6}.nf p{margin-top:12px;font-size:14px;line-height:1.4}.nf p.ok{font:600 var(--t2)/1.2 var(--tt);margin:0}.nf a{text-decoration:underline;text-underline-offset:3px}#nl :focus-visible{outline-color:#030036;outline-offset:4px}
+.pg .nf{max-width:560px;margin:32px 0 48px}.pg .nf input{border-color:var(--ink)}.pg .nf button{background:var(--lj);color:#030036}
+@media(max-width:1000px){.nx,.nf{grid-column:1/-1}}@media(max-width:480px){#nl{padding-block:56px}.nf button{text-align:center}.nf div{flex-direction:column;gap:12px}.nf input{flex:none;border-right:2px solid}}
 @media(max-width:1000px){.fx{grid-column:1/-1}#ft nav{grid-column:span 4}}
 @media(max-width:760px){.pg{padding-block:88px 56px}.pg .tx2,.pg h1{grid-column:1/-1}#ft{padding-block:56px 24px}#ft nav{grid-column:span 6}.fb{margin-top:56px}}
 </style>'''
 PE = f'''<footer class="w" id="ft"><div class="gr"><p class="t0 fx">Conta-me tudo,<br>de todo o lado.</p>
 <nav aria-label="Temas"><h2>Temas</h2><a href="/#ver-actualidade">Actualidade</a><a href="/#ver-cultura">Cultura</a><a href="/#ver-desporto">Desporto</a><a href="/#ver-tecnologia">Tecnologia</a><a href="/#ver-economia">Economia</a><a href="/#ver-ambiente">Ambiente</a></nav>
 <nav aria-label="Lugares"><h2>Lugares</h2><a href="/#ver-tudo-em-mocambique">Moçambique</a><a href="/#ver-tudo-em-africa">África</a><a href="/#ver-tudo-em-mundo">Mundo</a></nav>
-<nav aria-label="Mahungu"><h2>Mahungu</h2><a href="/sobre/">Sobre</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">Instagram</a></nav></div>
+<nav aria-label="Mahungu"><h2>Mahungu</h2><a href="/sobre/">Sobre</a><a href="/newsletter/">Newsletter</a><a href="/contacto/">Contacto</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://www.instagram.com/mahungu_mz/" target="_blank" rel="noopener">Instagram</a></nav></div>
 <div class="fb"><svg viewBox="0 0 1000 436" aria-hidden="true">{LOGO.split('>', 1)[1]}<p>© {ANO} Mahungu. Textos nossos, com as fontes à vista.</p></div></footer>'''
+FORM = f'''<form class="nf" action="https://app.kit.com/forms/{KIT}/subscriptions" method="post"><label for="nm">O teu email</label><div><input id="nm" type="email" name="email_address" autocomplete="email" placeholder="nome@exemplo.com" required><button>Quero receber</button></div><p role="status">Grátis. Sais quando quiseres, com um clique. <a href="/privacidade/">Privacidade</a></p></form>
+<script>document.querySelector('.nf').onsubmit=async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),s=f.querySelector('[role=status]');b.disabled=true;s.textContent='A enviar…';let r;try{{r=await fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{Accept:'application/json'}}}})}}catch(x){{f.submit();return}}let j={{}};try{{j=await r.json()}}catch(x){{}}b.disabled=false;if(r.ok&&j.status!=='failed'){{f.querySelector('div').hidden=f.querySelector('label').hidden=true;s.className='ok';s.textContent='Falta um passo: abre o teu email e confirma a subscrição.'}}else s.textContent='Não deu para inscrever. Confere o email e tenta outra vez.'}}</script>'''
+NL = f'''<section class="w" id="nl" aria-labelledby="nt"><div class="gr"><div class="nx"><h2 class="t0" id="nt">Conta-me a semana.</h2><p>Um email ao domingo com o que se passou em Moçambique, em África e no mundo.</p></div>{FORM}</div></section>'''
 ERRO = "<script>document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const f=i.closest('figure');if(f)f.remove();else i.remove()},true)</script>"
 esc = html.escape
 ORG = {'@type': 'Organization', 'name': 'Mahungu', 'url': URL, 'logo': f'{URL}/og.png', 'sameAs': ['https://www.instagram.com/mahungu_mz/']}
@@ -212,7 +222,7 @@ H = troca(H, "vai();\n}</script>", "vai();if(location.hash==='#procurar'){histor
 # o JavaScript esvazia-a e monta a página normal
 H = troca(H, 'id="re"></div>', f'id="re"><ol class="li">{lista(LST)}</ol></div>')
 H = troca(H, "vai();if(location.hash==='#procurar')", "$('re').innerHTML='';vai();if(location.hash==='#procurar')")
-H = re.sub(r'<footer class="w" id="ft">.*?</footer>', lambda m: EXTRA + PE, H, count=1, flags=re.S)
+H = re.sub(r'<footer class="w" id="ft">.*?</footer>', lambda m: EXTRA + NL + PE, H, count=1, flags=re.S)
 escreve('index.html', H)
 
 # ---------- notícias ----------
@@ -242,7 +252,7 @@ for a in A:
 {topo(frase)}
 <main class="w" id="ar"><article class="gr"><div class="at"><p class="c">{a["e"]}</p><h1 class="t0">{a["t"]}</h1><p class="ld">{a["r"]}</p></div>{fig}<div class="me"><p class="d">Mahungu, <time datetime="{data}">{a["longa"]}</time></p><div class="sh"><a class="bt" href="https://wa.me/?text={urllib.parse.quote(resumo)}" target="_blank" rel="noopener">Contar no WhatsApp</a><button class="bt o" id="cp" data-t="{esc(resumo)}">Copiar resumo</button></div></div>
 <div class="tx2">{''.join(f'<p>{p}</p>' for p in a['x'])}{ctx}<p class="fo">Fontes: {fontes}</p></div><div class="li"><h2 class="t1">Conta-me mais</h2><ol>{lista(outros)}</ol></div></article></main>
-{PE}
+{NL}{PE}
 {ERRO}<script>document.getElementById('cp').onclick=async e=>{{try{{await navigator.clipboard.writeText(e.target.dataset.t);e.target.textContent='Copiado'}}catch(x){{e.target.textContent='Não deu para copiar'}}}}</script></body></html>''')
 
 # ---------- páginas fixas ----------
@@ -253,6 +263,7 @@ for f in sorted((AQUI / 'paginas').glob('*.html')):
     if f.stem == 'sobre':
         cred = ''.join(f'<li>{B[k]["t"]}: {(f"<a href={chr(34)}{esc(u)}{chr(34)} target=_blank rel=noopener>{esc(g)}</a>" if u else esc(g))}</li>' for k, (g, u) in FOTOS.items() if k in B)
         corpo = corpo.replace('<!--CREDITOS-->', f'<ul>{cred}</ul>')
+    corpo = corpo.replace('<!--NEWSLETTER-->', FORM)
     frase = '<span class="ini">Conta-me </span><a class="p" href="/">tudo</a> <a class="p" href="/">de todo o lado</a>'
     pagina = cabeca(tit + ' | Mahungu', desc, f'/{f.stem}/' if f.stem != '404' else '/404.html') + ESTILOS + EXTRA + f'''</head><body>
 {topo(frase)}
@@ -297,4 +308,5 @@ BAND = re.findall(r'<path[^>]*>', LOGO)[0]
 escreve('favicon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -282 1060 1000"><rect x="-30" y="-282" width="1060" height="1000" fill="#030036"/>{BAND}</svg>')
 if (AQUI / 'og.png').exists():
     shutil.copy(AQUI / 'og.png', SAI / 'og.png')
+shutil.copy(AQUI / 'logo-email.png', SAI / 'logo-email.png')  # cabeçalho da newsletter
 print(f'{len(A)} notícias, {len(FOTOS)} com foto, {len(fixas)} páginas fixas -> {SAI}')

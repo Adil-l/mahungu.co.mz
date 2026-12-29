@@ -1,0 +1,20 @@
+name: Newsletter semanal
+# O agendamento só corre a partir do ramo principal do repositório.
+on:
+  schedule:
+    - cron: '0 5 * * 0' # domingo, 7h em Maputo
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  criar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: site-novo
+      # cria um rascunho; passa a "enviar" quando Slay aprovar o envio automático
+      - run: python3 site-novo/newsletter.py rascunho
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          KIT_TEMPLATE: ${{ vars.KIT_TEMPLATE }}
