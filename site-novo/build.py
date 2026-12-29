@@ -10,6 +10,7 @@ Só entram fotos que estão em img/ (com direitos confirmados, ver FOTOS).
 """
 import datetime, json, os, re, shutil, subprocess, sys, html, urllib.parse
 from pathlib import Path
+from PIL import Image, ImageOps
 
 AQUI = Path(__file__).parent
 SAI = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'dist'
@@ -201,6 +202,11 @@ SAI.mkdir(parents=True, exist_ok=True)
 (SAI / 'img').mkdir(exist_ok=True)
 for k in list(FOTOS):
     shutil.copy(AQUI / 'img' / f'{k}.jpg', SAI / 'img' / f'{k}.jpg')
+# capas da newsletter: todas em 4:3, porque os programas de email não sabem recortar
+(SAI / 'email').mkdir(exist_ok=True)
+for k in FOTOS:
+    x, y = (int(v) / 100 for v in re.findall(r'\d+', PO.get(k, '50% 45%')))
+    ImageOps.fit(Image.open(AQUI / 'img' / f'{k}.jpg').convert('RGB'), (840, 630), Image.LANCZOS, centering=(x, y)).save(SAI / 'email' / f'{k}.jpg', quality=72, optimize=True)
 
 # ---------- página inicial ----------
 H = T

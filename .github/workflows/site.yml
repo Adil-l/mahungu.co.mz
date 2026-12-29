@@ -18,6 +18,7 @@ jobs:
           ref: site-publicado
           path: pub
           fetch-depth: 2
+      - run: pip install --break-system-packages pillow==12.0.0
       - run: python3 site-novo/build.py pub
       - id: publicar
         run: |
