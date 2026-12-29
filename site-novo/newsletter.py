@@ -99,7 +99,7 @@ def monta(p, pais, contar, fora):
 {seccao('Para contar a alguém')}{pares(contar)}
 {seccao('Lá fora')}{grande(fora[0])}{pares(fora[1:])}
 <tr><td style="padding:16px 24px 24px">{botao(URL, "Ver mais notícias", "#ff5e32", "#030036", "#ff5e32", "display:block;text-align:center;padding:20px 22px;font-size:18px")}</td></tr>
-<tr><td style="padding:24px 24px 32px;{I};font-size:14px;line-height:1.5;color:#5b5772"><p style="margin:0 0 12px">Se isto te serviu, reencaminha a alguém.</p><p style="margin:0 0 12px;font-size:12px">Fotos recortadas. As que não têm crédito junto: {cred}.</p><p style="margin:0">Recebes este email porque te inscreveste no site. <a href="{{{{ unsubscribe_url }}}}" style="color:#0c0830">Sair da lista</a><br>{{{{ address }}}}</p></td></tr>
+<tr><td style="padding:24px 24px 32px;{I};font-size:14px;line-height:1.5;color:#5b5772"><p style="margin:0 0 12px">Se isto te serviu, reencaminha a alguém.</p><p style="margin:0 0 12px;font-size:12px">Fotos recortadas. As que não têm crédito junto: {cred}.</p><p style="margin:0">Recebes este email porque te inscreveste no site. <a href="{{{{ unsubscribe_url }}}}" style="color:#0c0830">Sair da lista</a></p></td></tr>
 </table></td></tr></table></body></html>'''
 
 
