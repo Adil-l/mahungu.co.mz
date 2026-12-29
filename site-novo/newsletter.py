@@ -62,16 +62,20 @@ def foto(n):
     return f'<a href="{n["u"]}"><img src="{FOTOS}/email/{n["k"]}.jpg" width="100%" alt="" style="display:block;width:100%;height:auto;border:0"></a>'
 
 
+def botao(u, texto, fundo, cor, borda, extra=''):
+    return f'<a href="{u}" style="display:inline-block;background:{fundo};color:{cor};border:2px solid {borda};{I};font-size:16px;font-weight:600;line-height:1;padding:14px 22px;text-decoration:none;{extra}">{texto}</a>'
+
+
 def grande(n):
     if not n['g']:  # sem foto livre: capa só de letra
-        return f'<tr><td style="padding:0 0 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#030036;padding:40px 24px"><a href="{n["u"]}" style="text-decoration:none;color:#ffffff"><strong style="display:block;{L};font-size:36px;line-height:1.05;letter-spacing:-.7px">{esc(n["t"])}</strong><span style="display:block;padding-top:16px;{I};font-size:16px;line-height:1.5;color:#c9c5e6">{esc(n["r"])}</span></a></td></tr></table></td></tr>'
-    return f'<tr><td>{foto(n)}</td></tr><tr><td style="padding:8px 24px 40px"><p style="margin:0 0 12px;{I};font-size:12px;line-height:1.4;color:#5b5772">Foto: {n["g"]}</p><a href="{n["u"]}" style="text-decoration:none;color:#0c0830"><strong style="display:block;{L};font-size:28px;line-height:1.1;letter-spacing:-.5px">{esc(n["t"])}</strong><span style="display:block;padding-top:8px;{I};font-size:16px;line-height:1.5;color:#5b5772">{esc(n["r"])}</span></a></td></tr>'
+        return f'<tr><td style="padding:0 0 40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#030036;padding:40px 24px"><a href="{n["u"]}" style="text-decoration:none;color:#ffffff"><strong style="display:block;{L};font-size:36px;line-height:1.05;letter-spacing:-.7px">{esc(n["t"])}</strong><span style="display:block;padding-top:16px;{I};font-size:16px;line-height:1.5;color:#c9c5e6">{esc(n["r"])}</span></a><p style="margin:20px 0 0">{botao(n["u"], "Ver mais", "#ff5e32", "#030036", "#ff5e32")}</p></td></tr></table></td></tr>'
+    return f'<tr><td>{foto(n)}</td></tr><tr><td style="padding:8px 24px 40px"><p style="margin:0 0 12px;{I};font-size:12px;line-height:1.4;color:#5b5772">Foto: {n["g"]}</p><a href="{n["u"]}" style="text-decoration:none;color:#0c0830"><strong style="display:block;{L};font-size:28px;line-height:1.1;letter-spacing:-.5px">{esc(n["t"])}</strong><span style="display:block;padding-top:8px;{I};font-size:16px;line-height:1.5;color:#5b5772">{esc(n["r"])}</span></a><p style="margin:18px 0 0">{botao(n["u"], "Ver mais", "#ffffff", "#030036", "#030036")}</p></td></tr>'
 
 
 def pares(ns):
     out = ''
     for i in range(0, len(ns), 2):
-        cel = [f'<td width="50%" valign="top" style="padding:0 {8 if j == 0 else 24}px 32px {24 if j == 0 else 8}px">{foto(n)}<a href="{n["u"]}" style="display:block;padding-top:12px;text-decoration:none;color:#0c0830;{L};font-size:19px;line-height:1.18">{esc(n["t"])}</a></td>' for j, n in enumerate(ns[i:i + 2])]
+        cel = [f'<td width="50%" valign="top" style="padding:0 {8 if j == 0 else 24}px 32px {24 if j == 0 else 8}px">{foto(n)}<a href="{n["u"]}" style="display:block;padding-top:12px;text-decoration:none;color:#0c0830;{L};font-size:19px;line-height:1.18">{esc(n["t"])}</a><a href="{n["u"]}" style="display:inline-block;padding:10px 0;color:#c63a0c;{I};font-size:16px;font-weight:600;text-decoration:underline">Ver mais</a></td>' for j, n in enumerate(ns[i:i + 2])]
         out += f'<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed"><tr>{"".join(cel)}</tr></table></td></tr>'
     return out
 
@@ -87,14 +91,15 @@ def monta(p, pais, contar, fora):
     cred = '; '.join(n['g'] for n in [p, *contar, *fora[1:]] if n['g'])
     return f'''<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#ffffff">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;text-align:left">
-<tr><td style="background:#030036;padding:24px"><a href="{URL}"><img src="{FOTOS}/logo-email.png" width="180" alt="Mahungu" style="display:block;border:0;color:#ffffff;{L};font-size:28px"></a><p style="margin:10px 0 0;{I};font-size:14px;line-height:1.4;color:#a9a3d6">Conta-me a semana: {datas}</p></td></tr>
+<tr><td align="center" style="background:#030036;padding:28px 24px 24px;text-align:center"><a href="{URL}"><img src="{FOTOS}/logo-email.png" width="180" alt="Mahungu" style="display:block;margin:0 auto;border:0;color:#ffffff;{L};font-size:28px"></a><p style="margin:10px 0 0;{I};font-size:14px;line-height:1.4;color:#a9a3d6">Conta-me a semana: {datas}</p></td></tr>
 <tr><td>{foto(p)}</td></tr>
-<tr><td style="background:#ff5e32;padding:28px 24px 32px"><a href="{p["u"]}" style="text-decoration:none;color:#030036"><h1 style="margin:0;{L};font-size:44px;line-height:1;letter-spacing:-1.2px">{esc(p["t"])}</h1></a><p style="margin:16px 0 24px;{I};font-size:17px;line-height:1.5;color:#030036">{esc(p["r"])}</p><a href="{p["u"]}" style="display:inline-block;background:#030036;color:#ffffff;{I};font-size:16px;font-weight:600;line-height:1;padding:17px 22px;text-decoration:none">Ler a notícia</a></td></tr>
+<tr><td style="background:#ff5e32;padding:28px 24px 32px"><a href="{p["u"]}" style="text-decoration:none;color:#030036"><h1 style="margin:0;{L};font-size:44px;line-height:1;letter-spacing:-1.2px">{esc(p["t"])}</h1></a><p style="margin:16px 0 24px;{I};font-size:17px;line-height:1.5;color:#030036">{esc(p["r"])}</p>{botao(p["u"], "Ver mais", "#030036", "#ffffff", "#030036")}</td></tr>
 <tr><td style="height:24px;font-size:0;line-height:0">&nbsp;</td></tr>
 {seccao('Cá dentro')}{''.join(map(grande, pais))}
 {seccao('Para contar a alguém')}{pares(contar)}
 {seccao('Lá fora')}{grande(fora[0])}{pares(fora[1:])}
-<tr><td style="padding:24px 24px 32px;{I};font-size:14px;line-height:1.5;color:#5b5772"><p style="margin:0 0 12px">Mais notícias em <a href="{URL}" style="color:#0c0830">mahungu.xyz</a>. Se isto te serviu, reencaminha a alguém.</p><p style="margin:0 0 12px;font-size:12px">Fotos recortadas. As que não têm crédito junto: {cred}.</p><p style="margin:0">Recebes este email porque te inscreveste no site. <a href="{{{{ unsubscribe_url }}}}" style="color:#0c0830">Sair da lista</a><br>{{{{ address }}}}</p></td></tr>
+<tr><td style="padding:16px 24px 24px">{botao(URL, "Ver mais notícias", "#ff5e32", "#030036", "#ff5e32", "display:block;text-align:center;padding:20px 22px;font-size:18px")}</td></tr>
+<tr><td style="padding:24px 24px 32px;{I};font-size:14px;line-height:1.5;color:#5b5772"><p style="margin:0 0 12px">Se isto te serviu, reencaminha a alguém.</p><p style="margin:0 0 12px;font-size:12px">Fotos recortadas. As que não têm crédito junto: {cred}.</p><p style="margin:0">Recebes este email porque te inscreveste no site. <a href="{{{{ unsubscribe_url }}}}" style="color:#0c0830">Sair da lista</a><br>{{{{ address }}}}</p></td></tr>
 </table></td></tr></table></body></html>'''
 
 
