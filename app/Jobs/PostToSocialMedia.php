@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 
 class PostToSocialMedia implements ShouldQueue
 {
@@ -51,6 +52,10 @@ class PostToSocialMedia implements ShouldQueue
                     Log::info("[SIMULAÇÃO] Publicaria no $platform (post #{$this->scheduledPost->id}).");
                     $successCount++;
                     continue;
+                }
+
+                if ($this->isReel() && !in_array($platform, ['facebook', 'instagram'], true)) {
+                    throw new \Exception("Vídeo ainda só sai no Instagram e no Facebook, não no $platform.");
                 }
 
                 // X (Twitter): publica na conta da marca via OAuth 1.0a com tokens
@@ -127,6 +132,12 @@ class PostToSocialMedia implements ShouldQueue
                 'error_message' => ['exception' => $exception->getMessage()],
             ]);
         }
+    }
+
+    /** Vídeo vertical (Reel): media_path aponta para um .mp4 9:16. */
+    protected function isReel(): bool
+    {
+        return $this->scheduledPost->media_type === 'reel';
     }
 
     protected function postToPlatform($platform, $account)
@@ -256,7 +267,7 @@ class PostToSocialMedia implements ShouldQueue
             $pageToken = Cache::remember(
                 'fb:pagetoken:' . md5((string) $token . '|' . $pageId),
                 now()->addHours(12),
-                fn () => Http::get("https://graph.facebook.com/v19.0/{$pageId}", [
+                fn () => Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}", [
                     'fields' => 'access_token',
                     'access_token' => $token,
                 ])->json('access_token') ?: $token
@@ -264,7 +275,7 @@ class PostToSocialMedia implements ShouldQueue
             return [$pageId, $pageToken];
         }
         // Sem FACEBOOK_PAGE_ID: descobre a Página via /me/accounts (token normal).
-        $pages = Http::get('https://graph.facebook.com/v19.0/me/accounts', [
+        $pages = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/me/accounts', [
             'access_token' => $token,
         ])->json('data', []);
         if (!empty($pages)) {
@@ -291,6 +302,12 @@ class PostToSocialMedia implements ShouldQueue
 
         $hasMedia = $mediaPath && Storage::disk(config('filesystems.media_disk'))->exists($mediaPath);
 
+        if ($this->isReel()) {
+            $this->postIds['facebook'] = $this->publishFacebookReel($pageId, $pageToken, $mediaPath, $content);
+            Log::info("Publicado Reel no Facebook (Página {$pageId}) via token fixo.");
+            return true;
+        }
+
         // Story da Página: tenta o fluxo próprio /photo_stories. Se a API não
         // estiver disponível para esta Página/app (ex.: "(#200) publish_actions"),
         // NÃO falha o post — cai para baixo e publica a arte 9:16 como foto no feed.
@@ -306,12 +323,12 @@ class PostToSocialMedia implements ShouldQueue
 
         if ($hasMedia) {
             $res = Http::attach('source', Storage::disk(config('filesystems.media_disk'))->get($mediaPath), 'flyer.png')
-                ->post("https://graph.facebook.com/v19.0/{$pageId}/photos", [
+                ->post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/photos", [
                     'caption' => $content,
                     'access_token' => $pageToken,
                 ]);
         } else {
-            $res = Http::post("https://graph.facebook.com/v19.0/{$pageId}/feed", [
+            $res = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/feed", [
                 'message' => $content,
                 'access_token' => $pageToken,
             ]);
@@ -345,7 +362,7 @@ class PostToSocialMedia implements ShouldQueue
         $igId = Cache::remember(
             'fb:igid:' . md5((string) $pageToken . '|' . $pageId),
             now()->addHours(12),
-            fn () => Http::get("https://graph.facebook.com/v19.0/{$pageId}", [
+            fn () => Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}", [
                 'fields' => 'instagram_business_account',
                 'access_token' => $pageToken,
             ])->json('instagram_business_account.id')
@@ -373,7 +390,11 @@ class PostToSocialMedia implements ShouldQueue
 
         // Foto única ou Story.
         $imageUrl = $disk->url($mediaPath);
-        $igMediaType = ($this->scheduledPost->media_type === 'story') ? 'STORIES' : 'IMAGE';
+        $igMediaType = match ($this->scheduledPost->media_type) {
+            'story' => 'STORIES',
+            'reel' => 'REELS',
+            default => 'IMAGE',
+        };
         $this->postIds['instagram'] = $this->publishInstagramPhoto($igId, $imageUrl, $content, $pageToken, $igMediaType);
 
         Log::info("Publicado no Instagram (conta {$igId}) via token fixo [{$igMediaType}].");
@@ -390,7 +411,7 @@ class PostToSocialMedia implements ShouldQueue
         $userToken = $account->access_token;
 
         // Descobre a Página e o token da Página (necessário para publicar).
-        $pages = Http::get('https://graph.facebook.com/v19.0/me/accounts', [
+        $pages = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/me/accounts', [
             'access_token' => $userToken,
         ])->throw()->json('data', []);
 
@@ -404,6 +425,12 @@ class PostToSocialMedia implements ShouldQueue
 
         $hasMedia = $mediaPath && Storage::disk(config('filesystems.media_disk'))->exists($mediaPath);
 
+        if ($this->isReel()) {
+            $this->postIds['facebook'] = $this->publishFacebookReel($pageId, $pageToken, $mediaPath, $content);
+            Log::info("Publicado Reel no Facebook (página {$pageId}) para o utilizador {$account->user_id}.");
+            return true;
+        }
+
         // Story da Página do Facebook: tem um fluxo PRÓPRIO (não é o /photos do
         // feed). Sobe a foto como não-publicada e depois publica-a em
         // /photo_stories. Sem isto, um "story" saía como post normal no feed.
@@ -416,13 +443,13 @@ class PostToSocialMedia implements ShouldQueue
         if ($hasMedia) {
             // Publica a imagem na Página (post de feed).
             $res = Http::attach('source', Storage::disk(config('filesystems.media_disk'))->get($mediaPath), 'flyer.png')
-                ->post("https://graph.facebook.com/v19.0/{$pageId}/photos", [
+                ->post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/photos", [
                     'caption' => $content,
                     'access_token' => $pageToken,
                 ]);
         } else {
             // Sem imagem: publica apenas texto no feed.
-            $res = Http::post("https://graph.facebook.com/v19.0/{$pageId}/feed", [
+            $res = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/feed", [
                 'message' => $content,
                 'access_token' => $pageToken,
             ]);
@@ -448,7 +475,7 @@ class PostToSocialMedia implements ShouldQueue
     {
         // 1) Upload da foto SEM a publicar no feed (fica disponível p/ o Story).
         $upload = Http::attach('source', Storage::disk(config('filesystems.media_disk'))->get($mediaPath), 'story.jpg')
-            ->post("https://graph.facebook.com/v19.0/{$pageId}/photos", [
+            ->post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/photos", [
                 'published' => 'false',
                 'temporary' => 'true',
                 'access_token' => $pageToken,
@@ -459,7 +486,7 @@ class PostToSocialMedia implements ShouldQueue
         $photoId = $upload->json('id');
 
         // 2) Publica a foto como Story da Página.
-        $publish = Http::post("https://graph.facebook.com/v19.0/{$pageId}/photo_stories", [
+        $publish = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/photo_stories", [
             'photo_id' => $photoId,
             'access_token' => $pageToken,
         ]);
@@ -468,6 +495,47 @@ class PostToSocialMedia implements ShouldQueue
         }
 
         return $publish->json('post_id') ?? $publish->json('id');
+    }
+
+    /**
+     * Publica um Reel numa Página do Facebook, em três passos: abre a sessão,
+     * envia o ficheiro e publica com a legenda. (Reels Publishing API.)
+     */
+    protected function publishFacebookReel(string $pageId, string $pageToken, ?string $mediaPath, string $content): ?string
+    {
+        $disk = Storage::disk(config('filesystems.media_disk'));
+        if (!$mediaPath || !$disk->exists($mediaPath)) {
+            throw new \Exception('Facebook (Reel): o ficheiro de vídeo não existe.');
+        }
+        $versao = config('services.facebook.graph_version');
+        $url = "https://graph.facebook.com/{$versao}/{$pageId}/video_reels";
+
+        $inicio = Http::post($url, ['upload_phase' => 'start', 'access_token' => $pageToken]);
+        $videoId = $inicio->json('video_id');
+        if ($inicio->failed() || !$videoId) {
+            throw new \Exception('Facebook (Reel/início): ' . $inicio->json('error.message', 'erro ao abrir o envio.'));
+        }
+
+        $envio = Http::timeout(300)
+            ->withHeaders(['Authorization' => "OAuth {$pageToken}", 'offset' => '0', 'file_size' => (string) $disk->size($mediaPath)])
+            ->withBody($disk->get($mediaPath), 'application/octet-stream')
+            ->post("https://rupload.facebook.com/video-upload/{$versao}/{$videoId}");
+        if ($envio->failed() || !$envio->json('success')) {
+            throw new \Exception('Facebook (Reel/envio): ' . $envio->json('debug_info.message', 'erro ao enviar o vídeo.'));
+        }
+
+        $fim = Http::post($url, [
+            'upload_phase' => 'finish',
+            'video_id' => $videoId,
+            'video_state' => 'PUBLISHED',
+            'description' => $content,
+            'access_token' => $pageToken,
+        ]);
+        if ($fim->failed() || !$fim->json('success')) {
+            throw new \Exception('Facebook (Reel/publicar): ' . $fim->json('error.message', 'erro ao publicar o vídeo.'));
+        }
+
+        return $fim->json('post_id') ?? $videoId;
     }
 
     /**
@@ -484,7 +552,7 @@ class PostToSocialMedia implements ShouldQueue
         $userToken = $account->access_token;
 
         // 1) Página + Page Access Token
-        $pages = Http::get('https://graph.facebook.com/v19.0/me/accounts', [
+        $pages = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/me/accounts', [
             'access_token' => $userToken,
         ])->throw()->json('data', []);
 
@@ -496,7 +564,7 @@ class PostToSocialMedia implements ShouldQueue
         $pageToken = $page['access_token'];
 
         // 2) Conta Instagram Business ligada à Página
-        $igId = Http::get("https://graph.facebook.com/v19.0/{$page['id']}", [
+        $igId = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$page['id']}", [
             'fields' => 'instagram_business_account',
             'access_token' => $pageToken,
         ])->throw()->json('instagram_business_account.id');
@@ -520,7 +588,11 @@ class PostToSocialMedia implements ShouldQueue
         $imageUrl = $disk->url($mediaPath);
 
         // 4-5) Cria o container, espera o IG processar a imagem e publica.
-        $igMediaType = ($this->scheduledPost->media_type === 'story') ? 'STORIES' : 'IMAGE';
+        $igMediaType = match ($this->scheduledPost->media_type) {
+            'story' => 'STORIES',
+            'reel' => 'REELS',
+            default => 'IMAGE',
+        };
         $this->postIds['instagram'] = $this->publishInstagramPhoto($igId, $imageUrl, $content, $pageToken, $igMediaType);
 
         Log::info("Publicado no Instagram (conta {$igId}) para o utilizador {$account->user_id} [{$igMediaType}].");
@@ -539,18 +611,27 @@ class PostToSocialMedia implements ShouldQueue
         $params = ['image_url' => $imageUrl, 'access_token' => $token];
         if ($mediaType === 'STORIES') {
             $params['media_type'] = 'STORIES'; // Stories não levam legenda
+        } elseif ($mediaType === 'REELS') {
+            $params = [
+                'media_type' => 'REELS',
+                'video_url' => $imageUrl,
+                'caption' => $caption,
+                'share_to_feed' => 'true',
+                'access_token' => $token,
+            ];
         } else {
             $params['caption'] = $caption;
         }
-        $container = Http::post("https://graph.facebook.com/v19.0/{$igId}/media", $params);
+        $container = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$igId}/media", $params);
         if ($container->failed()) {
             throw new \Exception('Instagram (container): ' . $container->json('error.message', 'erro ao preparar a imagem (o URL é público?).'));
         }
         $creationId = $container->json('id');
 
-        $this->waitForContainer($creationId, $token);
+        // O vídeo demora mais a processar do que uma foto.
+        $this->waitForContainer($creationId, $token, $mediaType === 'REELS' ? [10, 15, 20, 30, 30, 30, 40, 40] : null);
 
-        $publish = Http::post("https://graph.facebook.com/v19.0/{$igId}/media_publish", [
+        $publish = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$igId}/media_publish", [
             'creation_id' => $creationId,
             'access_token' => $token,
         ]);
@@ -566,16 +647,16 @@ class PostToSocialMedia implements ShouldQueue
      * assíncrono). Lança exceção clara se falhar (ERROR = URL não público) ou
      * se exceder o tempo. Usado por fotos, stories e carrossel.
      */
-    protected function waitForContainer(string $creationId, string $token): void
+    protected function waitForContainer(string $creationId, string $token, ?array $esperas = null): void
     {
         $status = null;
         $detalhe = '';
         // POUCOS pedidos (o rate limit da app — (#4) — esgota-se com polls a mais):
         // ~8 leituras com espera CRESCENTE antes de cada uma (≈70s no total), em vez
         // de 20 pedidos seguidos. Espera-se antes do 1.º poll (dá tempo ao IG).
-        foreach ([3, 5, 7, 9, 11, 12, 12, 12] as $espera) {
-            sleep($espera);
-            $statusRes = Http::get("https://graph.facebook.com/v19.0/{$creationId}", [
+        foreach ($esperas ?? [3, 5, 7, 9, 11, 12, 12, 12] as $espera) {
+            Sleep::for($espera)->seconds();
+            $statusRes = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$creationId}", [
                 'fields' => 'status_code,status',
                 'access_token' => $token,
             ]);
@@ -617,7 +698,7 @@ class PostToSocialMedia implements ShouldQueue
 
         $children = [];
         foreach ($imageUrls as $url) {
-            $c = Http::post("https://graph.facebook.com/v19.0/{$igId}/media", [
+            $c = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$igId}/media", [
                 'image_url' => $url,
                 'is_carousel_item' => 'true',
                 'access_token' => $token,
@@ -632,7 +713,7 @@ class PostToSocialMedia implements ShouldQueue
             $this->waitForContainer($childId, $token);
         }
 
-        $parent = Http::post("https://graph.facebook.com/v19.0/{$igId}/media", [
+        $parent = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$igId}/media", [
             'media_type' => 'CAROUSEL',
             'children' => implode(',', $children),
             'caption' => $caption,
@@ -644,7 +725,7 @@ class PostToSocialMedia implements ShouldQueue
         $parentId = $parent->json('id');
         $this->waitForContainer($parentId, $token);
 
-        $publish = Http::post("https://graph.facebook.com/v19.0/{$igId}/media_publish", [
+        $publish = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$igId}/media_publish", [
             'creation_id' => $parentId,
             'access_token' => $token,
         ]);

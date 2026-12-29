@@ -14,7 +14,12 @@ use Illuminate\Support\Facades\Log;
  */
 class MetricsService
 {
-    protected string $base = 'https://graph.facebook.com/v19.0';
+    protected string $base;
+
+    public function __construct()
+    {
+        $this->base = 'https://graph.facebook.com/' . config('services.facebook.graph_version');
+    }
 
     /** Resolve {pageId, pageToken, igId} a partir do token fixo. */
     public function resolveTargets(): array

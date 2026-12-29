@@ -15,6 +15,12 @@ class NewsSourceSeeder extends Seeder
     {
         $sources = [
             [
+                'name' => 'Mahungu',
+                'url' => 'https://mahungu.xyz/rss.xml',
+                'category' => 'Notícias',
+                'active' => true,
+            ],
+            [
                 'name' => 'VOA Português',
                 'url' => 'https://www.voaportugues.com/feed',
                 'category' => 'Notícias',

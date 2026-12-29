@@ -39,6 +39,9 @@ return [
         // page_id é opcional: se vazio, resolve-se a partir do token.
         'page_token' => env('FACEBOOK_PAGE_TOKEN'),
         'page_id' => env('FACEBOOK_PAGE_ID'),
+        // Versão da Graph API (a v19.0 expirou em Maio de 2026). Datas de fim em
+        // developers.facebook.com/docs/graph-api/changelog/versions
+        'graph_version' => env('FACEBOOK_GRAPH_VERSION', 'v25.0'),
     ],
     'instagram' => [
         // O Instagram publica através da app do Facebook (mesmo App ID por omissão).

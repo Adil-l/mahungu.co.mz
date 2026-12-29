@@ -1,0 +1,11 @@
+{
+  "chave": "viajantes",
+  "cenas": [
+    {"foto": "fronteira.jpg", "foco": [0.62, 0.45], "ate": 4.3, "antes": "Natal nas fronteiras:", "grande": "61.051", "contarDe": 61000, "depois": "viajantes em três dias"},
+    {"foto": "viajantes.jpg", "foco": [0.35, 0.6], "ate": 8.4, "antes": "Metade passou por", "grande": "Ressano", "grande2": "Garcia"},
+    {"foto": "fronteira.jpg", "foco": [0.3, 0.6], "zoom": 1.45, "ate": 12.8, "antes": "O maior movimento ainda vem:", "grande": "2 a 5", "depois": "de Janeiro, no regresso"}
+  ],
+  "fim": 16.5,
+  "creditos": "Fonte: jornal Notícias. Fotos de arquivo: Raul Soler, CC BY-SA 2.0; Jcornelius, CC BY-SA 3.0 DE",
+  "legenda": "Mais de 61 mil viajantes passaram pelas fronteiras do país em três dias de Natal, metade deles por Ressano Garcia. O último pico está marcado para 2 a 5 de Janeiro, no regresso.\n\nLê a notícia toda em mahungu.xyz/n/viajantes\n\nFonte: jornal Notícias. Fotos de arquivo: Raul Soler (CC BY-SA 2.0) e Jcornelius (CC BY-SA 3.0 DE)."
+}

@@ -318,6 +318,9 @@ class ScheduledPostController extends Controller
         if ($scheduledPost->user_id !== Auth::id()) {
             abort(403);
         }
+        if ($scheduledPost->media_type === 'reel') {
+            return response()->json(['message' => 'Um vídeo ainda não pode ser partilhado como Story.'], 422);
+        }
         if (!$scheduledPost->media_path) {
             return response()->json(['message' => 'Este post não tem imagem para partilhar como Story.'], 422);
         }

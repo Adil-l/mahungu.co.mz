@@ -104,7 +104,7 @@ class SocialAccountController extends Controller
             $params['scope'] = config("services.$platform.scopes");
         }
 
-        return 'https://www.facebook.com/v19.0/dialog/oauth?' . http_build_query($params);
+        return 'https://www.facebook.com/' . config('services.facebook.graph_version') . '/dialog/oauth?' . http_build_query($params);
     }
 
     /**
@@ -167,7 +167,7 @@ class SocialAccountController extends Controller
         $secret = config("services.$platform.client_secret");
 
         // 1) code -> short-lived token
-        $short = Http::get('https://graph.facebook.com/v19.0/oauth/access_token', [
+        $short = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/oauth/access_token', [
             'client_id' => $clientId,
             'client_secret' => $secret,
             'redirect_uri' => $redirect,
@@ -180,7 +180,7 @@ class SocialAccountController extends Controller
         }
 
         // 2) short-lived -> long-lived (~60 dias)
-        $long = Http::get('https://graph.facebook.com/v19.0/oauth/access_token', [
+        $long = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/oauth/access_token', [
             'grant_type' => 'fb_exchange_token',
             'client_id' => $clientId,
             'client_secret' => $secret,
@@ -191,7 +191,7 @@ class SocialAccountController extends Controller
         $expiresIn = $long['expires_in'] ?? 5184000; // ~60 dias
 
         // 3) dados do utilizador
-        $me = Http::get('https://graph.facebook.com/v19.0/me', [
+        $me = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/me', [
             'fields' => 'id,name',
             'access_token' => $token,
         ])->json();

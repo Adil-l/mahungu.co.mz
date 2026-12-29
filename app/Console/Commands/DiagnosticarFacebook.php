@@ -46,7 +46,7 @@ class DiagnosticarFacebook extends Command
         }
 
         // 1) Quem é o token (valida que o token funciona de todo)
-        $me = Http::get('https://graph.facebook.com/v19.0/me', [
+        $me = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/me', [
             'fields' => 'id,name',
             'access_token' => $token,
         ])->json();
@@ -63,7 +63,7 @@ class DiagnosticarFacebook extends Command
         $appId = config('services.facebook.client_id');
         $appSecret = config('services.facebook.client_secret');
         if ($appId && $appSecret) {
-            $dbg = Http::get('https://graph.facebook.com/v19.0/debug_token', [
+            $dbg = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/debug_token', [
                 'input_token' => $token,
                 'access_token' => $appId . '|' . $appSecret,
             ])->json('data', []);
@@ -76,7 +76,7 @@ class DiagnosticarFacebook extends Command
         }
 
         // 2) Que permissões foram realmente concedidas vs. recusadas
-        $perms = Http::get('https://graph.facebook.com/v19.0/me/permissions', [
+        $perms = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/me/permissions', [
             'access_token' => $token,
         ])->json('data', []);
 
@@ -103,7 +103,7 @@ class DiagnosticarFacebook extends Command
         }
 
         // 3) Páginas que o token consegue gerir (é isto que dá o erro "Nenhuma Página")
-        $pages = Http::get('https://graph.facebook.com/v19.0/me/accounts', [
+        $pages = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . '/me/accounts', [
             'access_token' => $token,
         ])->json('data', []);
 
@@ -145,7 +145,7 @@ class DiagnosticarFacebook extends Command
             $pageToken = $token;
         }
 
-        $info = Http::get("https://graph.facebook.com/v19.0/{$pageId}", [
+        $info = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}", [
             'fields' => 'name,is_published,link',
             'access_token' => $pageToken,
         ])->json();
@@ -162,7 +162,7 @@ class DiagnosticarFacebook extends Command
             }
         }
 
-        $feed = Http::get("https://graph.facebook.com/v19.0/{$pageId}/feed", [
+        $feed = Http::get('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/feed", [
             'fields' => 'id,message,created_time,permalink_url',
             'limit' => 5,
             'access_token' => $pageToken,
@@ -189,7 +189,7 @@ class DiagnosticarFacebook extends Command
         // 5) Teste de publicação opcional: mostra a resposta crua do Facebook.
         if ($this->option('post-test')) {
             $msg = 'Teste Mahungu ' . now()->toDateTimeString();
-            $res = Http::post("https://graph.facebook.com/v19.0/{$pageId}/feed", [
+            $res = Http::post('https://graph.facebook.com/' . config('services.facebook.graph_version') . "/{$pageId}/feed", [
                 'message' => $msg,
                 'access_token' => $pageToken,
             ]);

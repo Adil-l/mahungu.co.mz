@@ -1417,7 +1417,7 @@ async function renderScheduledPosts() {
                         ${errorHtml}
                     </div>
                     <div class="sched-actions">
-                        ${post.media_path ? `<button class="sched-act" title="Partilhar nos Stories" onclick="shareToStory(${post.id})"><i data-lucide="zap"></i></button>` : ''}
+                        ${post.media_path && post.media_type !== 'reel' ? `<button class="sched-act" title="Partilhar nos Stories" onclick="shareToStory(${post.id})"><i data-lucide="zap"></i></button>` : ''}
                         <button class="sched-del" title="Excluir" onclick="deleteScheduledPost(${post.id})"><i data-lucide="trash-2"></i></button>
                     </div>
                 </div>
