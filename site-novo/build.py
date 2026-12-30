@@ -289,6 +289,8 @@ def url_mapa(u, d, a):
 
 escreve('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' +
         ''.join(url_mapa(*x) for x in urls) + '</urlset>\n')
+# cópia com outro nome: o Search Console ficou preso num erro antigo do sitemap.xml
+shutil.copy(SAI / 'sitemap.xml', SAI / 'mapa-noticias.xml')
 RECENTES = sorted(LST, key=lambda a: a['iso'], reverse=True)
 
 
