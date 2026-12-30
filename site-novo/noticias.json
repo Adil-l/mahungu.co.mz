@@ -1,5 +1,209 @@
 [
  {
+  "k": "dondo",
+  "o": "mocambique",
+  "c": "economia",
+  "e": "Sofala",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "l": [
+   "Sofala"
+  ],
+  "t": "Governo concessiona por 25 anos o terminal de carga perigosa do Dondo",
+  "r": "A infra-estrutura, que apoia o Porto da Beira, deve chegar a 952 mil toneladas por ano na terceira fase. A concessionária junta a empresa Nitro e um fundo do Estado.",
+  "x": [
+   "O Governo aprovou a concessão, por 25 anos, do Terminal de Carga Perigosa do Dondo, na província de Sofala, noticia a Lusa. Os termos constam de um decreto de 17 de Dezembro e o negócio é feito em regime de parceria público-privada.",
+   "A concessionária chama-se Terminal de Carga Perigosa de Dondo (TCPD) e é formada pela empresa Nitro e pelo Fundo de Desenvolvimento dos Transportes e Comunicações, que é do Estado. A Nitro entra como parceira estratégica e investidora, e cabe-lhe financiar também a parte do capital que corresponde à participação pública.",
+   "O contrato fixa capacidades mínimas por fases: 365.500 toneladas por ano nos primeiros cinco anos, 660 mil do sexto ao décimo ano e 952 mil toneladas por ano na fase final. O prazo pode ser renovado nos termos da lei e, no fim, a infra-estrutura volta para o Estado.",
+   "O terminal faz a ligação logística entre o Porto da Beira e o porto seco do Dondo: recebe, separa, parqueia e encaminha a carga. Estão previstos armazéns cobertos, parques de contentores, centros de transbordo, postos de controlo e ligações internas por estrada e por linha férrea. Poderá ainda ter um parque logístico e industrial e, com as devidas licenças, depósitos de combustível e condutas."
+  ],
+  "s": [
+   [
+    "Lusa, via Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-awards-concession-for-hazardous-cargo-terminal-for-nearly-one-million-tons-year/"
+   ]
+  ]
+ },
+ {
+  "k": "nguluzane",
+  "o": "mocambique",
+  "c": "actualidade",
+  "e": "Gaza",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "l": [
+   "Gaza"
+  ],
+  "t": "Xai-Xai: onze meses depois das cheias, Nguluzane continua com estrada má e cortes de luz",
+  "r": "Mais de 14 mil pessoas dependem de uma estrada de 12 quilómetros com troços críticos. Há famílias que chegam a ficar cinco dias sem energia.",
+  "x": [
+   "Onze meses depois das cheias, os moradores de Nguluzane, em Xai-Xai, continuam com dificuldades para circular e para ter energia, relata o jornal O País. A estrada de cerca de 12 quilómetros que liga a zona à cidade tem pontos críticos, que pioraram com as chuvas recentes. São mais de 14 mil pessoas afectadas.",
+   "Transportadores e moradores ouvidos pelo jornal queixam-se da areia, dos buracos, do gasto de combustível e dos estragos nas viaturas. Um vendedor diz que o custo do transporte acaba por fazer subir os preços dos produtos.",
+   "Na energia, mais de duas mil famílias vivem com oscilações e cortes prolongados, que chegam a durar cinco dias. Também continua a faltar água.",
+   "O edil de Xai-Xai diz que a parte mais difícil da estrada já foi reparada, mas que os últimos dois quilómetros voltaram a degradar-se. Há obras em curso na estrada de Zimilene e, com a entrada do projecto MoZa Resilience, será lançado um concurso para reabilitar as estradas da cidade. Quanto à luz, a EDM já adjudicou a construção de uma nova linha para Zimilene, que também vai servir Mahelene e Chilaulene. O edil espera o problema resolvido no segundo semestre do próximo ano."
+  ],
+  "s": [
+   [
+    "O País",
+    "https://opais.co.mz/nguluzane-ainda-enfrenta-problemas-de-estrada-e-energia-apesar-das-intervencoes-em-curso/"
+   ],
+   [
+    "O País, via Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-nguluzane-still-faces-road-and-electricity-problems-despite-ongoing-interventions/"
+   ]
+  ]
+ },
+ {
+  "k": "quelimane",
+  "o": "mocambique",
+  "c": "ambiente",
+  "e": "Zambézia",
+  "d": 29,
+  "m": 12,
+  "y": 2026,
+  "l": [
+   "Zambézia"
+  ],
+  "t": "Quelimane: 20 projectos de jovens escolhidos para receber fundos do clima",
+  "r": "Concorreram mais de 250 propostas. Entre as escolhidas há reciclagem, fogões melhorados, replantio de mangal e a ideia de uma \"cidade-esponja\".",
+  "x": [
+   "Vinte projectos de jovens de Quelimane foram seleccionados para o Fundo Juvenil de Acção Climática de 2026, financiado pela Bloomberg Philanthropies, noticia o jornal O País. Concorreram mais de 250 propostas, apresentadas por associações, grupos de jovens e pessoas em nome individual.",
+   "A ideia é dar aos jovens meios para atacar problemas da própria cidade: o lixo que se acumula, a degradação do mangal, o saneamento e a iluminação pública. Entre os escolhidos estão o Quelimane Recicla, os Fogões Melhorados, o reflorestamento de mangal no bairro de Murropue e o Quelimane Cidade-Esponja.",
+   "É a terceira vez que o município é escolhido para este fundo, segundo Filipe Fiveiro, vereador das Mudanças Climáticas. Na primeira fase, em 2024, foram apoiados 33 projectos juvenis, e em 2025 foram 22."
+  ],
+  "s": [
+   [
+    "O País",
+    "https://opais.co.mz/quelimane-vinte-projectos-juvenis-vao-transformar-desafios-ambientais-em-solucoes-locais/"
+   ]
+  ]
+ },
+ {
+  "k": "empresas",
+  "o": "mocambique",
+  "c": "economia",
+  "e": "Moçambique",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "Chapo promulga a Lei do Sector Empresarial do Estado",
+  "r": "A lei quer uma gestão mais profissional das empresas e participações do Estado e menos riscos para as contas públicas.",
+  "x": [
+   "O Presidente Daniel Chapo promulgou e mandou publicar esta quarta-feira, 30 de Dezembro, a Lei do Sector Empresarial do Estado, depois de verificar que o texto não contraria a Constituição. A informação é de um comunicado da Presidência, citado pelo jornal O País.",
+   "Segundo o comunicado, a lei moderniza as regras da intervenção do Estado nos negócios e procura uma gestão integrada, profissional, eficiente e financeiramente sustentável das participações e dos activos empresariais públicos.",
+   "O diploma dá ao Estado mais capacidade para valorizar e rentabilizar esses activos, mobilizar dinheiro, fazer investimentos produtivos e capitalizar ou reestruturar empresas. Pretende também reforçar a boa governação das empresas e reduzir os riscos fiscais que as participações do Estado trazem.",
+   "A Presidência liga a lei à \"Visão de Independência Económica\" de Chapo: valorizar os activos nacionais, manter a riqueza no país, aumentar a produção interna e criar emprego. O comunicado não avança números nem prazos."
+  ],
+  "s": [
+   [
+    "O País, via Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-chapo-promulgates-the-state-business-sector-law/"
+   ]
+  ]
+ },
+ {
+  "k": "mokoko",
+  "o": "africa",
+  "c": "actualidade",
+  "e": "Congo",
+  "d": 29,
+  "m": 12,
+  "y": 2026,
+  "t": "Congo: Sassou-N'Guesso indulta dois opositores presos há quase dez anos",
+  "r": "Jean-Marie Michel Mokoko e André Okombi Salissa foram candidatos contra o Presidente em 2016 e cumpriam penas de 20 anos. O indulto não anula as condenações.",
+  "x": [
+   "O Presidente da República do Congo, Denis Sassou-N'Guesso, indultou na terça-feira, 29 de Dezembro, os opositores Jean-Marie Michel Mokoko e André Okombi Salissa. Os dois saíram da cadeia central de Brazzaville depois de quase dez anos presos, segundo o portal AFREEQUE, que cita vários órgãos congoleses e franceses.",
+   "Ambos concorreram contra Sassou-N'Guesso nas presidenciais de Março de 2016. Mokoko, antigo chefe do Estado-Maior do exército e ex-conselheiro presidencial, foi condenado a 20 anos em Maio de 2018. Okombi Salissa, antigo ministro e deputado por Lékana, recebeu 20 anos de trabalhos forçados em Março de 2019. Entre as acusações estavam atentado contra a segurança interna do Estado e posse ilegal de armas.",
+   "O indulto liberta-os, mas não apaga as condenações. A libertação era pedida há anos pela coligação Tournons la page, e em Novembro a Federação da Oposição Congolesa tinha exigido uma amnistia geral."
+  ],
+  "s": [
+   [
+    "AFREEQUE",
+    "https://afreeque.com/en/news/sassou-n-guesso-grants-pardon-to-opposition-figures-mokoko-and-okombi-salissa"
+   ]
+  ]
+ },
+ {
+  "k": "tripoli",
+  "o": "africa",
+  "c": "economia",
+  "e": "Líbia",
+  "d": 29,
+  "m": 12,
+  "y": 2026,
+  "t": "Líbia: aeroporto internacional de Trípoli volta a ter voos para o estrangeiro",
+  "r": "O primeiro voo internacional em mais de doze anos levou peregrinos para Jeddah, na Arábia Saudita. O aeroporto estava fechado desde 2014.",
+  "x": [
+   "O Aeroporto Internacional de Trípoli, fechado desde Julho de 2014, voltou a receber voos internacionais. O primeiro foi um voo da companhia líbia Oya Airlines para Jeddah, na Arábia Saudita, com peregrinos da Umrah, noticia o portal AFREEQUE, com base no Libya Observer e no Libya Herald.",
+   "O aeroporto fica a cerca de 25 quilómetros a sul da capital. O primeiro terminal foi reaberto oficialmente a 24 de Dezembro, dia em que a Líbia fez 75 anos de independência, numa cerimónia dirigida pelo primeiro-ministro do Governo de Unidade Nacional, Abdelhamid Dbeibah.",
+   "As autoridades dão a modernização por concluída e estudam um segundo terminal, com a meta de 20 milhões de passageiros por ano. O Libya Herald conta outra coisa: segundo estimativas não confirmadas citadas pelo jornal, as obras estarão em cerca de 70%, faltam vários meses de trabalho e ainda há auditorias internacionais por cumprir."
+  ],
+  "s": [
+   [
+    "AFREEQUE",
+    "https://afreeque.com/en/news/tripoli-airport-resumes-international-flights-after-12-years"
+   ]
+  ]
+ },
+ {
+  "k": "lunarlink",
+  "o": "mundo",
+  "c": "tecnologia",
+  "e": "Espaço",
+  "d": 29,
+  "m": 12,
+  "y": 2026,
+  "t": "SpaceX pede licença para pôr 605 satélites de comunicações à volta da Lua",
+  "r": "A rede chama-se Lunarlink e quer ligar a superfície lunar e as naves em viagem à rede Starlink. O pedido ainda não foi aprovado e não diz quanto custa nem quando arranca.",
+  "x": [
+   "A SpaceX pediu ao regulador norte-americano das comunicações, a FCC, autorização para montar uma rede de comunicações na Lua e à volta dela, a que chamou Lunarlink. O pedido prevê 605 satélites: 288 em órbita lunar, para servir a superfície, e 317 no espaço entre a Terra e a Lua, para ligar as tripulações em viagem.",
+   "Segundo o Quartz, o tráfego principal segue por ligações ópticas (laser) até à constelação Starlink, e as ligações de rádio ficam para o controlo dos satélites e o serviço aos utilizadores. Os satélites lunares ficariam entre 300 e 1.800 quilómetros de altitude, e até dez teriam câmaras de alta resolução para fotografar a superfície.",
+   "O New Atlas acrescenta que a rede também serviria para posicionamento e navegação, como o GPS na Terra, e que cada satélite duraria cinco anos, o que obriga a substituições regulares. O pedido continua pendente e não indica custos, datas de lançamento nem calendário.",
+   "A empresa compromete-se a coordenar com a NASA e outras agências federais e a não deixar lixo espacial. A SpaceX tem contratos de mais de 4,3 mil milhões de dólares com a NASA para adaptar a nave Starship a módulo de alunagem do programa Artemis, que aponta para 2028, no mínimo, para voltar a pôr pessoas na Lua."
+  ],
+  "h": "Porque é que isto importa",
+  "u": "Falar com a Lua continua a ser difícil. Quando uma nave passa por trás dela, perde o contacto com a Terra: aconteceu à Apollo 8 em 1968, durante cerca de 34 minutos, e à Artemis II em Abril deste ano, durante cerca de 40, lembra o New Atlas.",
+  "s": [
+   [
+    "Quartz",
+    "https://qz.com/spacex-fcc-lunarlink-moon-satellite-network-122926"
+   ],
+   [
+    "New Atlas",
+    "https://newatlas.com/space-systems/spacex-lunarlink-605-satellite-system-fcc-application"
+   ]
+  ]
+ },
+ {
+  "k": "prisioneiros",
+  "o": "mundo",
+  "c": "actualidade",
+  "e": "Ucrânia",
+  "d": 29,
+  "m": 12,
+  "y": 2026,
+  "t": "Rússia e Ucrânia trocam 1.400 prisioneiros de guerra a 30 e 31 de Dezembro",
+  "r": "É a última parte de uma troca de 3.400 prisioneiros, a maior da guerra. Os dois lados param os combates durante 48 horas na passagem de ano.",
+  "x": [
+   "A Rússia e a Ucrânia trocam 1.400 prisioneiros de guerra nos dias 30 e 31 de Dezembro, anunciou na terça-feira o chefe dos negociadores russos, Vladimir Medinsky, na rede Telegram. A notícia é da Reuters.",
+   "É a parte final de uma troca de 3.400 prisioneiros, que a agência descreve como a maior em quase cinco anos de guerra. Foi acordada em Novembro, em conversações a três em Abu Dhabi. A primeira parte aconteceu a meio de Dezembro e abrangeu até dois mil prisioneiros em dois dias.",
+   "O Presidente dos Estados Unidos, Donald Trump, disse que a libertação é feita na Bielorrússia e agradeceu aos presidentes bielorrusso, russo e ucraniano. Os dois países comprometeram-se ainda a parar os combates durante 48 horas na passagem de ano e de novo no Natal ortodoxo, a 7 de Janeiro, depois de uma trégua parecida no Natal.",
+   "A Reuters nota que a troca é um dos poucos resultados concretos da mediação norte-americana: as duas partes continuam longe de um acordo sobre os territórios. Segundo os números oficiais dos dois lados, mais de 18 mil russos e ucranianos, militares e civis, voltaram do cativeiro desde Fevereiro de 2022."
+  ],
+  "s": [
+   [
+    "Reuters, via GV Wire",
+    "https://gvwire.com/2026/12/29/russia-ukraine-to-exchange-1400-prisoners-of-war-dec-30-31/"
+   ],
+   [
+    "Reuters, via The Jerusalem Post",
+    "https://www.jpost.com/international/internationalrussia-ukraine-war/article-919708"
+   ]
+  ]
+ },
+ {
   "k": "colera",
   "o": "mocambique",
   "c": "actualidade",
