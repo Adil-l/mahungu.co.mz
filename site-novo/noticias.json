@@ -1,5 +1,197 @@
 [
  {
+  "k": "hospitais",
+  "o": "mocambique",
+  "c": "actualidade",
+  "e": "Saúde",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "Hospitais públicos vão cobrar taxa a quem os usar fora das regras",
+  "r": "O novo regulamento da saúde pública prevê taxas moderadoras em consultas e urgências. As urgências verdadeiras e as pessoas vulneráveis ficam isentas, e os valores ainda não estão fixados.",
+  "x": [
+   "O Governo prevê começar a cobrar, em 2027, taxas moderadoras a quem usar de forma irregular os serviços públicos de saúde, incluindo consultas e bancos de socorro. A medida está no novo Regulamento do Subsistema Público de Saúde, aprovado pelo Decreto n.º 89/2026, de 14 de Dezembro, a que a Lusa teve acesso. O decreto entra em vigor 90 dias depois de publicado.",
+   "Não pagam os doentes em situação clínica urgente, os que chegam com a devida transferência de outra unidade e as pessoas vulneráveis ou sem meios. Quem não estiver inscrito no Cadastro Social Único pode provar a sua condição por outros meios legais. Continuam gratuitos as vacinas do calendário nacional, a saúde materno-infantil, o planeamento familiar e a prevenção das doenças prioritárias, e ficam isentos os doentes de malária, tuberculose, HIV/SIDA e infecções de transmissão sexual.",
+   "Do dinheiro cobrado, 60% vai para o Orçamento do Estado e 40% fica na unidade que prestou o serviço. O regulamento fixa também os serviços que não podem parar em caso de paralisação, como urgências, maternidade, pediatria, hemodiálise, oncologia, cuidados intensivos e distribuição de medicamentos. O profissional que não garantir esses serviços mínimos arrisca a expulsão, e as infracções graves dão multas até 100 salários mínimos."
+  ],
+  "h": "O que ainda não se sabe",
+  "u": "O decreto não diz quanto se vai pagar. Os valores, por tipo de serviço e por local, têm de ser fixados pelas autoridades da Saúde e das Finanças. As unidades abrangidas têm 180 dias, a contar da entrada em vigor, para se adaptarem.",
+  "s": [
+   [
+    "Lusa, via Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-plans-fees-for-irregular-use-of-public-hospitals/"
+   ]
+  ]
+ },
+ {
+  "k": "lamfrota",
+  "o": "mocambique",
+  "c": "economia",
+  "e": "Aviação",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "LAM pára a compra de aviões até rever o plano com a Ethiopian Airlines",
+  "r": "A companhia diz que continua a querer mais aviões, mas quantos, quais e quando só se decide com o novo parceiro. Uma equipa etíope chega na próxima semana para avaliar a empresa.",
+  "x": [
+   "As Linhas Aéreas de Moçambique (LAM) suspenderam temporariamente a compra de aviões, depois do acordo de gestão com a Ethiopian Airlines. Quem o disse foi o administrador financeiro da companhia, Lucas Francisco, em declarações à Rádio Moçambique citadas pela Lusa.",
+   "A LAM estava a negociar contratos de aluguer com opção de compra, a cinco ou seis anos. Segundo o administrador, não seria justo assiná-los agora, quando há um parceiro estratégico que vai primeiro actualizar o plano de negócios. A intenção de aumentar a frota mantém-se, mas o número de aviões, os modelos e o calendário serão definidos em conjunto com a companhia etíope.",
+   "Cerca de cinco quadros da Ethiopian Airlines são esperados em Moçambique na próxima semana para uma avaliação completa da LAM: operações, contas, capacidade de gerar receita e número de trabalhadores. A parceria está ainda na fase de cumprimento das condições prévias do contrato."
+  ],
+  "h": "O contexto",
+  "u": "O contrato de gestão com a Ethiopian Airlines é de dez anos, sem passagem de acções do Estado, e prevê que a gestão vá passando para quadros nacionais. A LAM tem hoje dez aviões a operar. Em Agosto de 2025 anunciou um Bombardier Q400, apresentado como o primeiro avião comprado em 18 anos, e em Dezembro de 2025 dois Embraer 190, que voam desde 14 de Agosto de 2026.",
+  "s": [
+   [
+    "Lusa, via Notícias ao Minuto",
+    "https://www.noticiasaominuto.com/economia/3106863/mocambicana-lam-suspende-compra-de-avioes-apos-acordo-com-ethiopian"
+   ]
+  ]
+ },
+ {
+  "k": "juros",
+  "o": "mocambique",
+  "c": "economia",
+  "e": "Banca",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "Juro de referência do crédito fica nos 15,5% em Janeiro, pelo nono mês seguido",
+  "r": "A prime rate não mexe desde Maio. O Banco de Moçambique também mantém a sua taxa nos 9,25% desde Janeiro de 2026.",
+  "x": [
+   "A taxa de juro de referência para o crédito em Moçambique, a prime rate, continua nos 15,5% em Janeiro de 2027. É o nono mês seguido sem alteração, anunciou a Associação Moçambicana de Bancos, citada pela Lusa.",
+   "A taxa desceu três vezes em 2026, sempre 0,1 pontos percentuais: em Janeiro, para 15,7%, e depois em Março e em Abril. Desde Maio está parada. Antes de começar a cair, em Janeiro de 2024, tinha estado seis meses seguidos nos 24,1%.",
+   "A prime rate acompanha a taxa do banco central, a MIMO, que o Banco de Moçambique manteve nos 9,25% a 30 de Novembro, nível em que está desde Janeiro de 2026. A MIMO esteve nos 17,25% a partir de Setembro de 2022 e começou a descer a 31 de Janeiro de 2024. O banco central interrompeu os cortes em Março, apontando o conflito no Médio Oriente."
+  ],
+  "s": [
+   [
+    "Lusa, via Notícias ao Minuto",
+    "https://www.noticiasaominuto.com/economia/3106752/banca-mocambicana-mantem-taxa-de-juro-em-15-5-pelo-nono-mes"
+   ],
+   [
+    "Diário Económico",
+    "https://www.diarioeconomico.co.mz/2026/12/30/economia/taxa-de-juro-mantem-se-nos-155-pelo-nono-mes-consecutivo/"
+   ]
+  ]
+ },
+ {
+  "k": "crowdfunding",
+  "o": "mocambique",
+  "c": "economia",
+  "e": "Moçambique",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "Chapo promulga a lei que regula o financiamento colaborativo",
+  "r": "O diploma cria regras para juntar dinheiro de muitas pessoas através de plataformas digitais. A Presidência diz que vai abrir mais portas de financiamento às pequenas empresas.",
+  "x": [
+   "O Presidente Daniel Chapo promulgou e mandou publicar na quarta-feira, 30 de Dezembro, a Lei do Financiamento Colaborativo, depois de verificar que o texto não contraria a Constituição. A informação é de um comunicado da Presidência, citado pelo jornal O País. No mesmo dia, Chapo promulgou a Lei do Sector Empresarial do Estado.",
+   "A lei cria o regime jurídico do financiamento colaborativo, conhecido como crowdfunding: a angariação de dinheiro junto de muitas pessoas, feita através de plataformas digitais. Segundo o comunicado, o objectivo é modernizar as regras do sector financeiro, diversificar as fontes de financiamento e dar às micro, pequenas e médias empresas mais acesso a capital.",
+   "A Presidência espera que a lei ajude a pôr a poupança nacional em investimentos produtivos, a promover o empreendedorismo e a inclusão financeira e a criar emprego, sobretudo para jovens e mulheres. O comunicado fala ainda em transparência e segurança das operações, protecção de quem investe e prevenção de fraudes."
+  ],
+  "h": "O que ainda não se sabe",
+  "u": "A notícia não diz quando a lei entra em vigor, quem vai fiscalizar as plataformas nem que regras elas terão de cumprir.",
+  "s": [
+   [
+    "O País",
+    "https://opais.co.mz/chapo-promulga-lei-do-financiamento-colaborativo/"
+   ]
+  ]
+ },
+ {
+  "k": "fogo",
+  "o": "mocambique",
+  "c": "actualidade",
+  "e": "Cabo Delgado",
+  "d": 29,
+  "m": 12,
+  "y": 2026,
+  "l": [
+   "Cabo Delgado"
+  ],
+  "t": "Fogo-de-artifício: proibido em Cabo Delgado, mas Pemba autoriza onze minutos na passagem de ano",
+  "r": "O comando da Operação Facilitação mantém a proibição por causa do terrorismo. O município de Pemba permite o uso entre as 23h59 e as 00h10, com autorização prévia.",
+  "x": [
+   "O Comando da Operação Facilitação mantém proibido o manuseamento de fogo-de-artifício em Cabo Delgado, por razões de segurança ligadas ao terrorismo, noticia o jornal O País. Os ataques armados aumentaram nos últimos dias na província e fizeram dezenas de mortos, segundo o jornal, que não dá um número exacto.",
+   "Ao mesmo tempo, o Conselho Municipal de Pemba autoriza o fogo-de-artifício na passagem de ano, entre as 23h59 de 31 de Dezembro e as 00h10 de 1 de Janeiro. A autorização vale para instituições privadas e particulares com licença do município, como estâncias turísticas, hotéis, restaurantes e espaços de lazer. Não é permitido dentro dos bairros residenciais, nem a venda ou o uso por menores.",
+   "A porta-voz da Operação Facilitação, Carmen Mazenga, disse que o movimento de viajantes em Cabo Delgado passou de mais de 10 mil no ano passado para mais de 15 mil entradas e saídas este ano."
+  ],
+  "h": "O que ainda não se sabe",
+  "u": "As duas orientações não dizem o mesmo, e o jornal nota que isso levanta dúvidas sobre que regra vale em Pemba e sobre a coordenação entre as autoridades. A notícia não esclarece.",
+  "s": [
+   [
+    "O País, via Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-population-of-cabo-delgado-prohibited-from-handling-fireworks/"
+   ]
+  ]
+ },
+ {
+  "k": "haiti",
+  "o": "africa",
+  "c": "actualidade",
+  "e": "Costa do Marfim",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "Costa do Marfim manda mais de 700 militares para a força contra os gangues no Haiti",
+  "r": "Os primeiros soldados devem chegar esta semana. O exército marfinense diz que é a sua primeira missão fora de África.",
+  "x": [
+   "A Costa do Marfim vai enviar mais de 700 militares para o Haiti, para integrarem a Força de Supressão de Gangues, apoiada pelas Nações Unidas. O Gabinete de Apoio da ONU no Haiti confirmou o envio à agência France-Presse (AFP) na terça-feira, 29 de Dezembro.",
+   "O porta-voz da força, Igor Rugwiza, disse que os primeiros militares marfinenses devem chegar ao Haiti esta semana. O envio será gradual. O exército fez na semana passada uma cerimónia de entrega da bandeira em Abidjan e apresenta esta missão como a sua primeira fora do continente africano.",
+   "Segundo o chefe do Estado-Maior General, Lassina Doumbia, a missão é apoiar a Polícia Nacional do Haiti e a força internacional a repor a segurança e a proteger os civis. A ONU registou 4.595 mortos e 2.050 feridos em violência armada no Haiti entre Janeiro e Outubro."
+  ],
+  "s": [
+   [
+    "AFP, via Africanews",
+    "https://www.africanews.com/2026/12/30/ivory-coast-sending-hundreds-of-troops-to-join-haiti-anti-gang-force/"
+   ]
+  ]
+ },
+ {
+  "k": "chocolate",
+  "o": "africa",
+  "c": "economia",
+  "e": "África do Sul",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "África do Sul: El Niño encarece o cacau e aperta os fabricantes de chocolate",
+  "r": "Um produtor diz que o dinheiro que dava para dez sacos de cacau agora só compra três. O preço internacional subiu 46% num trimestre.",
+  "x": [
+   "Os fabricantes de chocolate da África do Sul estão a sentir a subida do preço do cacau, empurrada pelo El Niño. Phillip Ssenyama, director da Hiccon Bean to Bar Chocolate, contou à televisão chinesa CCTV que o tempo extremo deixou as vagens de cacau negras e secas e trouxe cheias e doenças às plantações.",
+   "Segundo Ssenyama, o dinheiro que antes comprava dez sacos de cacau agora só chega para três. A empresa reduziu a produção e os clientes encomendam menos. Os custos de combustível e de transporte, agravados pelos conflitos em várias regiões, pesam ainda mais nas contas.",
+   "O Banco Mundial calcula que o preço internacional do cacau subiu 46% no terceiro trimestre de 2026, em relação ao trimestre anterior. A Organização Meteorológica Mundial prevê que o actual El Niño, descrito como forte, dure até ao primeiro trimestre de 2027."
+  ],
+  "s": [
+   [
+    "CCTV, via Africanews",
+    "https://www.africanews.com/2026/12/30/south-african-chocolate-makers-grapple-with-rising-prices-driven-by-el-nino/"
+   ]
+  ]
+ },
+ {
+  "k": "cripto",
+  "o": "mundo",
+  "c": "tecnologia",
+  "e": "Coreia do Norte",
+  "d": 30,
+  "m": 12,
+  "y": 2026,
+  "t": "Coreia do Norte roubou 7 mil milhões de dólares em criptomoedas em 2026, diz Seul",
+  "r": "É o maior valor de sempre, segundo os serviços secretos sul-coreanos. A conta inclui o assalto à Binance, em Outubro. Pyongyang nega.",
+  "x": [
+   "A Coreia do Norte roubou este ano 7 mil milhões de dólares (9,3 biliões de wons) em criptomoedas a empresas estrangeiras de activos virtuais, o maior valor de sempre, segundo o Serviço Nacional de Informações da Coreia do Sul. A estimativa foi divulgada na terça-feira, 29 de Dezembro, num relatório sobre as ameaças informáticas de 2026 e os riscos para 2027, noticia a Al Jazeera, com as agências AFP e Reuters.",
+   "Entre as vítimas está a Binance, que em Outubro disse ter sido roubada em cerca de 6,3 mil milhões de dólares. O FBI atribuiu o ataque a piratas ligados à Coreia do Norte, e uma primeira investigação apontou para a entrada pelo computador portátil comprometido de um engenheiro. A Binance prometeu cobrir todas as perdas. O recorde anterior era o roubo de 1,5 mil milhões de dólares à Bybit, em 2025.",
+   "Pyongyang nega. Kim Yo Jong, irmã do líder Kim Jong Un, chamou \"retórica absurda\" às acusações.",
+   "Para 2027, os serviços secretos sul-coreanos avisam que a inteligência artificial aumenta o risco de ataques com danos em cadeia, que a Coreia do Norte vai continuar a roubar para se financiar e que o ransomware, o sequestro de dados para exigir resgate, se está a tornar um negócio criminoso organizado."
+  ],
+  "s": [
+   [
+    "Al Jazeera, com AFP e Reuters",
+    "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says"
+   ]
+  ]
+ },
+ {
   "k": "dondo",
   "o": "mocambique",
   "c": "economia",
