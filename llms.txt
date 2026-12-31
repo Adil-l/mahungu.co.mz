@@ -12,6 +12,8 @@ Site de notícias feito em Moçambique, em português. Cada notícia indica as s
 
 ## Notícias recentes
 
+- [Trump tira a África do Sul e o Ruanda do acordo de comércio sem taxas com os EUA](https://mahungu.xyz/n/agoa/): A partir de 1 de Janeiro de 2027, os dois países deixam de exportar para os Estados Unidos sem pagar direitos ao abrigo da AGOA.
+- [Polícia dá vinhetas na fronteira para os carros não serem fiscalizados várias vezes](https://mahungu.xyz/n/vinhetas/): Na passagem de ano, as viaturas que entram no país são vistas uma vez na fronteira e recebem uma vinheta. Em Ressano Garcia já houve esperas de mais de 24 horas.
 - [Hospitais públicos vão cobrar taxa a quem os usar fora das regras](https://mahungu.xyz/n/hospitais/): O novo regulamento da saúde pública prevê taxas moderadoras em consultas e urgências. As urgências verdadeiras e as pessoas vulneráveis ficam isentas, e os valores ainda não estão fixados.
 - [LAM pára a compra de aviões até rever o plano com a Ethiopian Airlines](https://mahungu.xyz/n/lamfrota/): A companhia diz que continua a querer mais aviões, mas quantos, quais e quando só se decide com o novo parceiro. Uma equipa etíope chega na próxima semana para avaliar a empresa.
 - [Juro de referência do crédito fica nos 15,5% em Janeiro, pelo nono mês seguido](https://mahungu.xyz/n/juros/): A prime rate não mexe desde Maio. O Banco de Moçambique também mantém a sua taxa nos 9,25% desde Janeiro de 2026.
@@ -50,5 +52,3 @@ Site de notícias feito em Moçambique, em português. Cada notícia indica as s
 - [Edil de Maputo quer tolerância zero às cobranças ilícitas na Polícia Municipal](https://mahungu.xyz/n/edil/): Rasaque Manhique falou aos agentes numa parada, na segunda-feira. Também pediu mão firme no ruído, no lixo dos restaurantes e no estacionamento nos passeios.
 - [Época chuvosa já fez 71 mortos e afectou mais de 36 mil pessoas desde Outubro](https://mahungu.xyz/n/chuvas/): O balanço é do INGD. No dia de Natal eram 66 mortos; há ainda 98 feridos e seis desaparecidos.
 - [Sudão declara a Etiópia "Estado agressor"; milhares fogem dos combates na fronteira](https://mahungu.xyz/n/gadarif/): A ONU e a União Africana pedem o fim das hostilidades no estado de Gadarif. A Etiópia nega que o ataque das RSF tenha partido do seu território.
-- [CAN 2027: Motsepe vai inspeccionar o Quénia, a Tanzânia e o Uganda em Janeiro](https://mahungu.xyz/n/motsepe/): A seis meses do torneio, mantêm-se as dúvidas sobre se os três países estarão prontos. O anfitrião de 2028 é anunciado até ao fim de Fevereiro.
-- [Inhambane: só uma das três bombas da cidade tem gasolina, com os turistas a chegar](https://mahungu.xyz/n/gasolina/): A província espera pouco mais de 83 mil visitantes no pico das festas. Em Maputo, Inhambane é o destino mais procurado no terminal da Junta.
