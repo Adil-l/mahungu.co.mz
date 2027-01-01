@@ -1,5 +1,33 @@
 [
  {
+  "k": "gatos",
+  "o": "mundo",
+  "c": "ambiente",
+  "e": "Inglaterra",
+  "d": 31,
+  "m": 12,
+  "y": 2026,
+  "t": "Gatos-selvagens voltam a nascer em liberdade em Inglaterra, mais de um século depois",
+  "r": "As crias foram filmadas no Verão em bosques do Somerset, onde um grupo de proprietários soltou animais desde 2025.",
+  "x": [
+   "Pela primeira vez em mais de cem anos, nasceram gatos-selvagens em liberdade no campo inglês. As crias foram apanhadas por câmaras automáticas no Verão de 2026, em bosques da antiga floresta de Selwood, no condado de Somerset.",
+   "Os animais foram soltos desde 2025 por um grupo de proprietários de terras, com a organização Keep It Wild, ligada ao conservacionista Derek Gow. O Guardian, citado pelo Newsbeep e pelo UK Pulse, fala em 36 animais libertados; o UK Pulse atribui à BBC o número de cerca de 30. Foram vacinados antes de irem para o mato e já se espalharam pelo sul do Somerset, com avistamentos no condado vizinho de Wiltshire.",
+   "O gato-selvagem europeu foi caçado até desaparecer de Inglaterra e está quase extinto na Grã-Bretanha. Não é perigoso para as pessoas, mas alguns criadores da zona queixam-se de galinhas apanhadas. Há conservacionistas que temem o cruzamento com gatos domésticos; Gow admite que pode acontecer, mas diz que o gato-selvagem prefere os bosques, que os domésticos evitam."
+  ],
+  "s": [
+   [
+    "UK Pulse",
+    "https://www.theukpulse.co.uk/earth/weather-science/english-wildcats-breed-in-wild-for-first-time-in-over-100-years"
+   ],
+   [
+    "Newsbeep",
+    "https://www.newsbeep.com/us/966712/"
+   ]
+  ],
+  "criado": "2027-01-01T14:00+02:00",
+  "av": "O número de animais libertados não bate entre fontes: o Guardian diz 36 e a BBC cerca de 30."
+ },
+ {
   "k": "petroleo",
   "o": "africa",
   "c": "economia",
