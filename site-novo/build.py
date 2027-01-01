@@ -106,7 +106,7 @@ def troca(s, a, b, n=1):
 # ---------- dados ----------
 i, j = T.index('const A=['), T.index("document.addEventListener('error'")
 pre = re.search(r"mi='[^']*',rm='[^']*',de='[^']*'", T).group(0)
-A = json.loads(subprocess.run(['node', '-e', f"const {pre};{T[i:j]};console.log(JSON.stringify(A))"],
+A = json.loads(subprocess.run(['node', '-'], input=f"const {pre};{T[i:j]};console.log(JSON.stringify(A))",
                               capture_output=True, text=True, check=True).stdout)
 OR = re.search(r"const OR='([^']*)'", T).group(1).split()
 PO = dict(re.findall(r"(\w+):'(\d+% \d+%)'", re.search(r"PO=\{[^}]*\}", T).group(0)))
