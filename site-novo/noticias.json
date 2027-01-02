@@ -1,5 +1,216 @@
 [
  {
+  "k": "irao",
+  "o": "mundo",
+  "c": "actualidade",
+  "e": "Irão",
+  "d": 2,
+  "m": 1,
+  "y": 2027,
+  "t": "EUA e Israel voltam a bombardear o Irão; Teerão responde com mísseis",
+  "r": "Houve explosões em várias cidades iranianas na madrugada de sábado. Trump diz acreditar que o líder supremo morreu, mas isso não está confirmado.",
+  "x": [
+   "Os Estados Unidos e Israel lançaram na madrugada de sábado, 2 de Janeiro, uma nova vaga de ataques contra o Irão, depois de meses de negociações paradas. Ouviram-se explosões em Teerão, Mashhad, Isfahan e outras cidades; um repórter da Al Jazeera contou rebentamentos em 11. O Presidente Donald Trump escreveu que foi um ataque com mísseis, aviões e drones. Israel chamou à operação \"Aliança Verdadeira\" e diz que quer enfraquecer o programa nuclear iraniano.",
+   "Trump disse ao New York Times acreditar que os ataques mataram o líder supremo, Mojtaba Khamenei, e o chefe dos Guardas da Revolução, mas nenhuma das mortes está confirmada. A agência iraniana Tasnim noticiou a morte de Saeed Jalili, conselheiro do líder supremo e antigo negociador nuclear. As autoridades iranianas dizem que a central nuclear de Fordow foi atacada e que não há risco de radiação para quem vive perto.",
+   "O Irão respondeu com mísseis contra Israel e diz ter atingido bases com tropas americanas no Kuwait e na Arábia Saudita. Ainda não há um balanço total de vítimas. Do lado iraniano, um responsável da província de Isfahan falou em pelo menos 10 mortos ali, e o Crescente Vermelho diz que foram atingidas mais de 27 províncias, incluindo zonas residenciais. Em Israel, o serviço de emergência atendeu 40 pessoas, 17 delas levadas ao hospital com ferimentos ligeiros. No Iraque, as Forças de Mobilização Popular, aliadas de Teerão, contam 10 combatentes mortos."
+  ],
+  "h": "Como se chegou aqui",
+  "u": "A guerra começou a 28 de Fevereiro de 2026, com ataques americanos e israelitas que mataram o então líder supremo, Ali Khamenei. Houve um cessar-fogo em Abril, que caiu em Julho. O petróleo Brent fechou na quinta-feira a 90,33 dólares, mais 7,1%, e os Guardas da Revolução proibiram os petroleiros de atracar nos terminais do Golfo a partir da tarde de sábado.",
+  "s": [
+   [
+    "Al Jazeera",
+    "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far"
+   ],
+   [
+    "Euronews",
+    "https://www.euronews.com/2027/01/02/us-and-israel-launch-massive-strikes-across-iran-trump-warns-tehran-against-retaliation"
+   ],
+   [
+    "ABC News (Austrália)",
+    "https://www.abc.net.au/news/2027-01-02/us-israel-strikes-against-iran-what-we-know-why-now/107551172"
+   ]
+  ]
+ },
+ {
+  "k": "sadc",
+  "o": "mocambique",
+  "c": "actualidade",
+  "e": "Niassa e Cabo Delgado",
+  "d": 2,
+  "m": 1,
+  "y": 2027,
+  "l": [
+   "Niassa",
+   "Cabo Delgado"
+  ],
+  "t": "SADC condena os ataques no Niassa e em Cabo Delgado e volta a oferecer ajuda",
+  "r": "A organização regional exige a libertação das pessoas raptadas e diz que só avança com apoio se Moçambique o pedir.",
+  "x": [
+   "A Comunidade de Desenvolvimento da África Austral (SADC) condenou os ataques terroristas nas províncias do Niassa e de Cabo Delgado, que fizeram pelo menos 34 mortos. A declaração saiu a 1 de Janeiro, em nome do órgão da SADC para a política, defesa e segurança, presidido pelo rei Mswati III, de Eswatini, e foi divulgada pelo primeiro-ministro daquele país, Russell Dlamini.",
+   "A SADC exige a libertação imediata e sem condições de todas as pessoas raptadas, pede que os responsáveis sejam levados à justiça e rejeita as tentativas de espalhar ódio religioso ou étnico. Diz ainda que nenhuma causa política, religiosa ou ideológica justifica matar civis.",
+   "A organização repete que está disponível para apoiar Moçambique, se as autoridades do país o pedirem. Esse apoio pode passar pela segurança das fronteiras, pela partilha de informações, por medidas contra o financiamento do terrorismo e por ajuda humanitária. O assunto vai ser levado ao órgão de defesa e segurança, que decide os passos seguintes."
+  ],
+  "h": "A missão anterior",
+  "u": "A SADC já teve tropas em Cabo Delgado: a missão SAMIM chegou em Julho de 2021 e terminou a 15 de Julho de 2024. A referência ao Niassa mostra a preocupação com o alargamento dos ataques a outra província.",
+  "s": [
+   [
+    "AIM: Troika da SADC repudia os ataques",
+    "https://aimnews.org/2027/01/02/mocambique-troika-da-sadc-repudia-ataques-terroristas-em-niassa/"
+   ],
+   [
+    "AIM: SADC disponível para prestar assistência",
+    "https://aimnews.org/2027/01/02/mocambique-sadc-volta-a-manifestar-disponibilidade-de-prestar-assistencia-no-combate-ao-terrorismo/"
+   ]
+  ]
+ },
+ {
+  "k": "passagem",
+  "o": "mocambique",
+  "c": "actualidade",
+  "e": "Maputo",
+  "d": 1,
+  "m": 1,
+  "y": 2027,
+  "l": [
+   "Maputo Cidade"
+  ],
+  "t": "Passagem de ano: casos de trauma duplicaram no Hospital Central de Maputo",
+  "r": "Foram 140 casos, contra 70 um ano antes. Um homem de 47 anos perdeu quase todos os dedos de uma mão com fogo-de-artifício.",
+  "x": [
+   "O Hospital Central de Maputo (HCM) atendeu 140 casos de trauma na passagem de 2026 para 2027, o dobro dos 70 do ano anterior, segundo a AIM. No total passaram pelo hospital 375 doentes e houve quatro mortes, que o director clínico, Dércio Fernandes, atribuiu a doenças crónicas.",
+   "Entre os casos de trauma houve 16 acidentes de viação, 12 acidentes com motas, 14 quedas e oito agressões. Fernandes disse que há 42 vítimas de acidentes de mota internadas na Ortopedia e pediu condução defensiva, também a quem anda de mota.",
+   "O caso mais grave ligado aos festejos foi o de um homem de 47 anos, do bairro da Costa do Sol, que ficou com os dedos da mão direita quase todos amputados ao mexer em fogo-de-artifício, as chamadas \"paixões\". Está internado à espera de cirurgia. O hospital não recebeu casos de intoxicação por comida ou álcool, conta O País."
+  ],
+  "h": "Incêndios",
+  "u": "O Serviço Nacional de Salvação Pública registou pelo menos cinco incêndios em Maputo, Tete e Sofala. O do Zimpeto, numa casa, terá começado num curto-circuito num ar condicionado. Até à altura do balanço não havia afogamentos comunicados.",
+  "s": [
+   [
+    "AIM, no Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-hcm-records-doubling-of-trauma-cases-on-new-years-eve/"
+   ],
+   [
+    "O País",
+    "https://opais.co.mz/homem-perde-dedos-devido-a-paixoes-em-maputo/"
+   ]
+  ]
+ },
+ {
+  "k": "matriculas",
+  "o": "mocambique",
+  "c": "actualidade",
+  "e": "Maputo",
+  "d": 2,
+  "m": 1,
+  "y": 2027,
+  "l": [
+   "Maputo Cidade"
+  ],
+  "t": "Cidade de Maputo só matriculou 60% das crianças previstas para a primeira classe",
+  "r": "A Direcção da Educação quer manter as matrículas abertas em Janeiro. As aulas começam a 29.",
+  "x": [
+   "A cidade de Maputo chegou ao último dia de matrículas, 30 de Dezembro, com apenas 60% das 22.293 crianças que esperava inscrever na primeira classe. Os números foram dados pelo director da Educação na cidade, Elio Mudender, e noticiados pelo Diário Económico, que cita O País.",
+   "O distrito de KaMpfumo foi o que mais inscreveu; KaNyaka e KaTembe ficaram no fundo da tabela. Para preencher as vagas que sobram, a direcção prevê manter as matrículas abertas em Janeiro e fazer campanhas junto das famílias.",
+   "Entre as explicações apontadas estão a mudança de famílias para bairros novos e a preferência dos encarregados por escolas perto de casa, para poupar no transporte. A matrícula é gratuita para as crianças que fazem seis anos até 30 de Junho. É preciso levar a cédula pessoal, a certidão de nascimento ou o bilhete de identidade da criança e duas fotografias tipo passe. Os livros já estão nas escolas."
+  ],
+  "s": [
+   [
+    "Diário Económico",
+    "https://diarioeconomico.co.mz/2027/01/02/economia/desenvolvimento/maputo-sector-da-educacao-preve-prolongar-matriculas-da-primeira-classe"
+   ]
+  ]
+ },
+ {
+  "k": "turistas",
+  "o": "mocambique",
+  "c": "economia",
+  "e": "Nampula",
+  "d": 2,
+  "m": 1,
+  "y": 2027,
+  "l": [
+   "Nampula"
+  ],
+  "t": "Nampula recebeu 67 mil turistas nas festas, 22 mil acima do previsto",
+  "r": "A Ilha de Moçambique esgotou as reservas. Nacala-Porto e Chocas-Mar também estão entre os destinos mais procurados.",
+  "x": [
+   "A província de Nampula tinha recebido 67 mil turistas até 30 de Dezembro, mais 22 mil do que os 45 mil que o sector previa para a quadra festiva. Os números são da directora provincial da Cultura e Turismo, Jamila Bicá, citada pelo jornal Notícias.",
+   "Os destinos mais procurados são a Ilha de Moçambique, Nacala-Porto e Chocas-Mar, no distrito de Mossuril. Na Ilha, as reservas previstas foram todas ocupadas; nos outros estabelecimentos turísticos espera-se uma ocupação acima dos 90%.",
+   "Bicá acredita que vão continuar a chegar visitantes e diz querer que todos saiam da província com boa memória da tradição e da cultura locais."
+  ],
+  "s": [
+   [
+    "Notícias, no Club of Mozambique",
+    "https://clubofmozambique.com/news/mozambique-nampula-surpasses-tourist-target/"
+   ]
+  ]
+ },
+ {
+  "k": "tinubu",
+  "o": "africa",
+  "c": "actualidade",
+  "e": "Nigéria",
+  "d": 31,
+  "m": 12,
+  "y": 2026,
+  "t": "Nigéria chama de volta o embaixador na ONU depois de ele condenar o ataque dos EUA a Cuba",
+  "r": "O Governo de Tinubu diz que Jimoh Ibrahim falou sem autorização. Juristas e opositores contestam a decisão.",
+  "x": [
+   "O Presidente da Nigéria, Bola Tinubu, mandou regressar a Abuja o representante do país nas Nações Unidas, Jimoh Ibrahim. A ordem é de 31 de Dezembro e foi anunciada pelo ministro da Informação, Mohammed Idris.",
+   "Na ONU, Ibrahim tinha condenado a acção militar dos Estados Unidos contra Cuba, lembrando o artigo da Carta das Nações Unidas que proíbe o uso da força, e prometido apoio diplomático da Nigéria a Havana. Segundo o ministro, o diplomata não estava autorizado a falar assim e as suas palavras não são a posição oficial do país, que mantém a parceria com Washington. Antes, o Ministério dos Negócios Estrangeiros tinha-se ficado por um apelo ao diálogo e à contenção.",
+   "A decisão está a ser contestada. A Nigerian Law Society deu 48 horas a Tinubu para voltar atrás, sob ameaça de ir a tribunal, e um antigo porta-voz do Presidente no Sudeste também pediu que a ordem seja anulada. O opositor Atiku Abubakar quer que Tinubu explique a escolha de Ibrahim para o cargo."
+  ],
+  "s": [
+   [
+    "Afreeque",
+    "https://afreeque.com/en/news/tinubu-recalls-jimoh-ibrahim-after-remarks-on-cuba"
+   ]
+  ]
+ },
+ {
+  "k": "calendario",
+  "o": "africa",
+  "c": "desporto",
+  "e": "Futebol",
+  "d": 2,
+  "m": 1,
+  "y": 2027,
+  "t": "Futebol em 2027: CAN na África Oriental em Junho e Mundial feminino no Brasil",
+  "r": "O Quénia, a Tanzânia e o Uganda recebem o Campeonato Africano das Nações de 19 de Junho a 17 de Julho.",
+  "x": [
+   "O ano de 2027 tem dois grandes torneios de selecções quase ao mesmo tempo. O Campeonato Africano das Nações (CAN) joga-se de 19 de Junho a 17 de Julho no Quénia, na Tanzânia e no Uganda, que o organizam em conjunto. O Mundial feminino é no Brasil, de 24 de Junho a 25 de Julho.",
+   "O calendário, reunido pelo site Africa Soccer, inclui ainda a Gold Cup da América do Norte e Central (19 de Junho a 11 de Julho), o Mundial de sub-20, no Azerbaijão e no Uzbequistão (17 de Setembro a 10 de Outubro), e a Taça da Ásia, na Arábia Saudita, que começa a 23 de Dezembro e só acaba em Janeiro de 2028.",
+   "Para as selecções masculinas, as paragens da FIFA são de 22 a 30 de Março, de 7 a 15 de Junho, de 20 de Setembro a 5 de Outubro e de 8 a 16 de Novembro."
+  ],
+  "s": [
+   [
+    "Africa Soccer",
+    "https://africasoccer.com/2027-football-calendar-afcon-womens-world-cup-headline-packed-year-of-international-football/"
+   ]
+  ]
+ },
+ {
+  "k": "fotonica",
+  "o": "mundo",
+  "c": "tecnologia",
+  "e": "Alemanha",
+  "d": 1,
+  "m": 1,
+  "y": 2027,
+  "t": "Alemanha abre centro para fazer inteligência artificial com luz em vez de electricidade",
+  "r": "Os cientistas querem processadores mais rápidos e que gastem menos energia. Por agora, apostam em chips que misturam luz e electrónica.",
+  "x": [
+   "O Instituto Max Planck para a Ciência da Luz, em Erlangen, na Baviera, anunciou a 23 de Dezembro um centro de investigação dedicado à inteligência artificial (IA) baseada em luz, o Luminous Intelligence Labs. À frente estão três cientistas: Wolfram Pernice, professor na Universidade de Heidelberg, e Florian Marquardt e Clara Wanjura, do próprio instituto.",
+   "A ideia é fazer os cálculos com luz, em chips chamados fotónicos, para gastar menos energia. Pelas contas do Max Planck, citadas pela Euronews, treinar um modelo de IA de ponta pode consumir tanta electricidade como cerca de 100 mil casas alemãs num ano. A Agência Internacional de Energia diz que o consumo dos centros de dados virados para a IA subiu 50% em 2025.",
+   "As primeiras experiências de reconhecimento de imagens em processadores ópticos correram bem; o passo difícil é chegar aos grandes modelos de linguagem. Os investigadores preferem chips híbridos, parte electrónicos e parte ópticos, porque a computação com luz continua a precisar de electricidade. A equipa de Heidelberg trabalha também com parceiros em carros eléctricos autónomos."
+  ],
+  "s": [
+   [
+    "Euronews",
+    "https://www.euronews.com/2027/01/01/faster-greener-ai-german-scientists-harness-the-power-of-light"
+   ]
+  ]
+ },
+ {
   "k": "seca",
   "o": "mocambique",
   "c": "ambiente",
